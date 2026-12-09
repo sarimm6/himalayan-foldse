@@ -1,0 +1,63 @@
+{
+  "expeditions_in_database": 11854,
+  "dropped_by_termreason": {
+    "0 unknown": 152,
+    "11 did not reach base camp": 67,
+    "12 did not attempt climb": 265,
+    "13 attempt rumoured": 12
+  },
+  "oxygen_only_descent_or_medical_set_to_no": 240,
+  "rows_out": 11358,
+  "positives": 6601,
+  "negatives": 4757,
+  "year_range": [
+    1905,
+    2025
+  ],
+  "nationality_levels": 32,
+  "rare_nation_min": 50,
+  "missing_cells": {
+    "peak_height_m": 0,
+    "year": 0,
+    "team_size": 10,
+    "hired_staff": 233,
+    "season": 1,
+    "region": 0,
+    "host": 2,
+    "nationality": 0,
+    "oxygen_used": 86,
+    "no_hired_staff": 0,
+    "commercial_route": 2235
+  },
+  "leaky_fields_excluded": [
+    "SMTDATE",
+    "SMTTIME",
+    "SMTDAYS",
+    "SMTMEMBERS",
+    "SMTHIRED",
+    "HIGHPOINT",
+    "TERMREASON",
+    "TERMDATE",
+    "TERMNOTE",
+    "TOTDAYS",
+    "MDEATHS",
+    "HDEATHS",
+    "SUCCESS2",
+    "SUCCESS3",
+    "SUCCESS4",
+    "ASCENT1",
+    "ASCENT2",
+    "ASCENT3",
+    "ASCENT4",
+    "CLAIMED",
+    "DISPUTED",
+    "CAMPS",
+    "ROPE",
+    "ACCIDENTS",
+    "ACHIEVMENT",
+    "OTHERSMTS",
+    "O2DESCENT",
+    "O2MEDICAL",
+    "O2TAKEN"
+  ]
+}

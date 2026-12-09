@@ -1,0 +1,5 @@
+model,rule_index,asp,kind,covers,precision
+full__all,0,"success(X,'yes') :- oxygen_used(X,'yes').",default,3298,0.8283808368708309
+full__all,1,"success(X,'yes') :- not oxygen_used(X,'yes'), commercial_route(X,'yes'), peak_height_m(X,N1), N1=<7126.0, not ab1(X,'True').",default,1420,0.7929577464788733
+full__all,2,"ab1(X,'True') :- season(X,'spring'), not nationality(X,'Sweden'), not nationality(X,'Russia'), no_hired_staff(X,'no'), year(X,N2), N2>1983.0, N2=<2019.0.",exception,103,0.7184466019417476
+full__all,-1,(no rule fires -> predict 'no'),fallthrough,6640,0.5868975903614457

@@ -1,0 +1,76 @@
+{
+  "algorithm": "foldse",
+  "asp": [
+    "success(X,'yes') :- oxygen_used(X,'yes').",
+    "success(X,'yes') :- not oxygen_used(X,'yes'), commercial_route(X,'yes'), peak_height_m(X,N1), N1=<7126.0."
+  ],
+  "flat_rules": [
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "oxygen_used",
+          "==",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "oxygen_used",
+          "!=",
+          "yes"
+        ],
+        [
+          "commercial_route",
+          "==",
+          "yes"
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          7126.0
+        ]
+      ]
+    }
+  ],
+  "label": "success",
+  "num_attrs": [
+    "peak_height_m",
+    "year",
+    "team_size",
+    "hired_staff"
+  ],
+  "pos_val": "yes",
+  "str_attrs": [
+    "season",
+    "region",
+    "host",
+    "nationality",
+    "oxygen_used",
+    "no_hired_staff",
+    "commercial_route"
+  ],
+  "training_metrics": {
+    "feature_count": 11,
+    "predicate_count": 4,
+    "ratio": 0.5,
+    "request_seconds": 4.59,
+    "row_count": 10223,
+    "rule_count": 2,
+    "tail": 0.05,
+    "training_seconds": 1.69681974966079
+  }
+}

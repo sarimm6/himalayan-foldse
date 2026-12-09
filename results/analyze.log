@@ -1,0 +1,8 @@
+                      model  test_accuracy  test_precision  test_recall  test_f1  test_f1_no  test_macro_f1  test_balanced_accuracy  f1_sd    size size_unit  literals
+         FOLD-SE (defaults)          0.681           0.815        0.583    0.680       0.682          0.681                   0.700  0.020     2.8     rules       8.3
+FOLD-SE (rules for failure)          0.681           0.670        0.891    0.764       0.504          0.634                   0.640  0.005     2.3     rules       9.0
+                    xgboost          0.738           0.769        0.786    0.777       0.682          0.729                   0.729  0.010 10659.4    leaves       NaN
+              decision_tree          0.715           0.749        0.769    0.758       0.652          0.705                   0.705  0.010    78.4    leaves       NaN
+                   majority          0.581           0.581        1.000    0.735       0.000          0.368                   0.500  0.000     NaN                 NaN
+wrote results/tables, results/rules, results/explanations.md, results/summary.json
+wrote ['fig1_model_comparison.png', 'fig2_tail_tradeoff.png', 'fig3_permutation_importance.png', 'fig4_eras_over_time.png']

@@ -1,0 +1,147 @@
+{
+  "algorithm": "foldse",
+  "asp": [
+    "success(X,'yes') :- commercial_route(X,'yes').",
+    "success(X,'yes') :- not commercial_route(X,'yes'), year(X,N1), not(N1=<2016.0), hired_staff(X,N2), N2>6.0.",
+    "success(X,'yes') :- not commercial_route(X,'yes'), host(X,'Nepal'), not nationality(X,'Slovenia'), peak_height_m(X,N3), N3=<6426.0, hired_staff(X,N2), not(N2>3.0), year(X,N1), N1=<2004.0.",
+    "success(X,'yes') :- not commercial_route(X,'yes'), hired_staff(X,N2), N2>1.0, N2=<6.0, year(X,N1), not(N1=<2016.0)."
+  ],
+  "flat_rules": [
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "commercial_route",
+          "==",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "commercial_route",
+          "!=",
+          "yes"
+        ],
+        [
+          "year",
+          "!=<",
+          2016.0
+        ],
+        [
+          "hired_staff",
+          ">",
+          6.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "commercial_route",
+          "!=",
+          "yes"
+        ],
+        [
+          "host",
+          "==",
+          "Nepal"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Slovenia"
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          6426.0
+        ],
+        [
+          "hired_staff",
+          "!>",
+          3.0
+        ],
+        [
+          "year",
+          "=<",
+          2004.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "commercial_route",
+          "!=",
+          "yes"
+        ],
+        [
+          "hired_staff",
+          ">",
+          1.0
+        ],
+        [
+          "hired_staff",
+          "=<",
+          6.0
+        ],
+        [
+          "year",
+          "!=<",
+          2016.0
+        ]
+      ]
+    }
+  ],
+  "label": "success",
+  "num_attrs": [
+    "peak_height_m",
+    "year",
+    "team_size",
+    "hired_staff"
+  ],
+  "pos_val": "yes",
+  "str_attrs": [
+    "season",
+    "region",
+    "host",
+    "nationality",
+    "no_hired_staff",
+    "commercial_route"
+  ],
+  "training_metrics": {
+    "feature_count": 10,
+    "predicate_count": 14,
+    "ratio": 0.5,
+    "request_seconds": 4.97,
+    "row_count": 10222,
+    "rule_count": 4,
+    "tail": 0.005,
+    "training_seconds": 2.6049282141029835
+  }
+}

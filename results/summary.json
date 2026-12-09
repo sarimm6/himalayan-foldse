@@ -1,0 +1,93 @@
+{
+  "rows": 11358,
+  "positive_rate": 0.5811762634266596,
+  "comparison_all": [
+    {
+      "model": "FOLD-SE (defaults)",
+      "test_accuracy": 0.681,
+      "test_precision": 0.8154,
+      "test_recall": 0.5831,
+      "test_f1": 0.6797,
+      "test_f1_no": 0.6821,
+      "test_macro_f1": 0.6809,
+      "test_balanced_accuracy": 0.7,
+      "f1_sd": 0.0205,
+      "size": 2.8,
+      "size_unit": "rules",
+      "literals": 8.3
+    },
+    {
+      "model": "FOLD-SE (rules for failure)",
+      "test_accuracy": 0.6808,
+      "test_precision": 0.6696,
+      "test_recall": 0.8908,
+      "test_f1": 0.7643,
+      "test_f1_no": 0.5045,
+      "test_macro_f1": 0.6344,
+      "test_balanced_accuracy": 0.6401,
+      "f1_sd": 0.0055,
+      "size": 2.3,
+      "size_unit": "rules",
+      "literals": 9.0
+    },
+    {
+      "model": "xgboost",
+      "test_accuracy": 0.7378,
+      "test_precision": 0.7685,
+      "test_recall": 0.7856,
+      "test_f1": 0.7769,
+      "test_f1_no": 0.682,
+      "test_macro_f1": 0.7294,
+      "test_balanced_accuracy": 0.7285,
+      "f1_sd": 0.0102,
+      "size": 10659.4,
+      "size_unit": "leaves",
+      "literals": NaN
+    },
+    {
+      "model": "decision_tree",
+      "test_accuracy": 0.7153,
+      "test_precision": 0.7493,
+      "test_recall": 0.769,
+      "test_f1": 0.7585,
+      "test_f1_no": 0.6523,
+      "test_macro_f1": 0.7054,
+      "test_balanced_accuracy": 0.7049,
+      "f1_sd": 0.0103,
+      "size": 78.4,
+      "size_unit": "leaves",
+      "literals": NaN
+    },
+    {
+      "model": "majority",
+      "test_accuracy": 0.5812,
+      "test_precision": 0.5812,
+      "test_recall": 1.0,
+      "test_f1": 0.7351,
+      "test_f1_no": 0.0,
+      "test_macro_f1": 0.3676,
+      "test_balanced_accuracy": 0.5,
+      "f1_sd": 0.0003,
+      "size": NaN,
+      "size_unit": "",
+      "literals": NaN
+    }
+  ],
+  "full_model": {
+    "asp": [
+      "success(X,'yes') :- oxygen_used(X,'yes').",
+      "success(X,'yes') :- not oxygen_used(X,'yes'), commercial_route(X,'yes'), peak_height_m(X,N1), N1=<7126.0, not ab1(X,'True').",
+      "ab1(X,'True') :- season(X,'spring'), not nationality(X,'Sweden'), not nationality(X,'Russia'), no_hired_staff(X,'no'), year(X,N2), N2>1983.0, N2=<2019.0."
+    ],
+    "metrics": {
+      "feature_count": 11,
+      "predicate_count": 10,
+      "ratio": 0.5,
+      "request_seconds": 4.01,
+      "row_count": 11358,
+      "rule_count": 3,
+      "tail": 0.005,
+      "training_seconds": 1.996524947695434
+    }
+  }
+}

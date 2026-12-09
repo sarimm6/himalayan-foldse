@@ -1,0 +1,298 @@
+{
+  "source": "Official Himalayan Database Program Guide, downloaded on 2026-12-08 from https://www.himalayandatabase.com/downloads/Himalayan%20Database%20Guide.pdf (linked from downloads.html). PDF metadata title \"Himalayan Database Guide (Jun 2026) Complete\", created 2026-07-10, 86 pages, 37,170,135 bytes, sha256 75c646c8c60c3b584aab47354030dd307c303848617c2131f22bc5ad1ca95406. Saved at /tmp/claude-0/s/660257959911/scratchpad/research/guide_pdf_dl/guide.pdf. I converted it with pdftotext -layout. The printed page numbers match the PDF page numbers (checked on p15-17 and p60-74), so every \"p\" below is both. I also looked at the screenshots on p15-17 as images. The relevant parts are Appendix B \"Database Structure\" (p60-65, with code lists), the \"Peaks/Expeditions Field Notes\" (p67-70), the Nationalities section (p66-67), the HOST list (p46) and the Expedition screen screenshots (p15 Name & Nationality panel, p16 Expedition Details panel). Empirical checks used dbfread with char_decode_errors='replace' on /tmp/claude-0/s/660257959911/scratchpad/dl_himal/Himalayan Database/HIMDATA/exped.DBF (11,854 records, 66 fields, YEAR 1905-2025) and peaks.DBF (503 records, 25 fields). Scripts and outputs are in /tmp/claude-0/s/660257959911/scratchpad/work_codebook/ (analyze*.py, out.txt, out2.txt). Known differences between the guide and the DBF: (1) the DBF stores EXPID as 9 characters with no hyphens (e.g. ANN260101), while p12 shows the display form pppp-yys-nn; (2) the DBF has AGENCY as C60, while p62 says C50.",
+  "fields": [
+    {
+      "table": "exped",
+      "field": "SUCCESS1",
+      "definition": "'Success on route 1 (Y/N)', logical L 01 (p61). On the Expedition screen (p15) there is one 'Success' checkbox for each route R1..R4, next to its Route text and Ascent number. The guide gives no further narrative definition of SUCCESS1. Related notes: SMTMEMBERS/SMTHIRED count summiters of the MAIN peak; CLAIMED successes are not counted as successes in statistics; DISPUTED successes are counted (p68-69). The guide NEVER uses the phrase 'primary route'. Treating ROUTE1 as the 'primary route' is a user convention, not an official definition.",
+      "codes": "T = success on route 1; F = no success on route 1. Raw DBF bytes are only 'T'/'F' (no blanks).",
+      "page": "p61 (structure), p15 (screen screenshot), p68-69 (CLAIMED/DISPUTED/SMTMEMBERS notes)",
+      "caveats": "Empirical: T=6602, F=5252, nulls=0. CROSSTAB TERMREASON x SUCCESS1 (F/T): 0:151/1; 1:90/6581; 2:136/14; 3:21/1; 4:1417/3; 5:1184/0; 6:303/1; 7:495/1; 8:225/0; 9:98/0; 10:456/0; 11:67/0; 12:265/0; 13:12/0; 14:332/0; total 5252/6602. So TERMREASON=1 does NOT always mean SUCCESS1=T: 90 rows are F. Of those, 82 have SUCCESS2/3/4=T (success on another route). Only 8 TERMREASON=1 rows have no success on any route: MARD67001, POKA73301, CHOY06315, AMAD06307, KANG09108 (CLAIMED), DHA112108, EVER21110, HIML25314. Three of them have a TERMNOTE 'Abandoned at ...', so they look like data inconsistencies. 14 TERMREASON=2 (subpeak/foresummit) rows have SUCCESS1=T. 7 rows have SUCCESS1=T with TERMREASON not in {1,2}: KANG98102(6), ANNE07301(4), EVER10136(7), AMAD18302(4), AMAD24321(3), CHOY24302(0), MANA25325(4). With any(SUCCESS1..4) as the target, TERMREASON=1 is F in only 8 rows. SUCCESS1=T rows have SMTMEMBERS+SMTHIRED>0 in 6601/6602; SUCCESS1=F rows have summiters in 82 cases (success on other routes). CLAIMED=T and SUCCESS1=T together in only 1 row (EVER08103). DISPUTED=T: 50 rows SUCCESS1=T, 13 rows F. HIGHPOINT=0 never occurs when SUCCESS1=T."
+    },
+    {
+      "table": "exped",
+      "field": "ROUTE1 (and ROUTE2-4)",
+      "definition": "'Climbing route 1' (ROUTE2/3/4 = routes 2-4), character C 55 (p61). Free-text route description, shown as Route R1..R4 on p15. The numbered routes are referred to by member fields MROUTE1-3 ('1st/2nd/3rd ascent route', N 01, p63) and DEATHRTE ('The route number in use by the deceased climber', p73). The guide does not say that route 1 is the 'primary' or main route.",
+      "codes": "Free text, not coded.",
+      "page": "p61; p15; p63; p73",
+      "caveats": "Empirical: 183 rows have a blank ROUTE1. LEAKAGE: 188 ROUTE1 values contain outcome text such as '(to 6000m)', '(attempt rumored)', '(attempt reported, not confirmed)' or '(success reported, not confirmed)' (e.g. EVER69102, EVER75302). All 188 have SUCCESS1=F, so do not tokenise ROUTE1 naively. ROUTE1 is not always the route the expedition succeeded on: e.g. GURJ85102 'S Face-SE Ridge (to 6000m)' has TERMREASON=1 but SUCCESS1=F, because it succeeded on another route. ROUTE1 can also describe the route actually climbed (e.g. 'E Face (up), NE Ridge (down)')."
+    },
+    {
+      "table": "exped",
+      "field": "PRIMRTE",
+      "definition": "'Route info with primary exp (Y/N)', L 01 (p62). The companion fields are PRIMMEM ('Mbr info with primary exp'), PRIMREF ('Literature info with primary exp') and PRIMID ('Primary expedition ID (if any)', C 09). On the p15 screen these appear in a box labelled 'Info with Primary Expedition: [ ] Route [ ] Members [ ] Literature | Primary Exp [id] | Display Primary Expedition'. So PRIMRTE does NOT mean 'primary route'. It flags that this expedition's route information is recorded with another, linked 'primary expedition' (PRIMID). The guide gives no further narrative definition.",
+      "codes": "T/F. PRIMID = EXPID of the linked primary expedition, or blank.",
+      "page": "p62; p15",
+      "caveats": "Empirical: PRIMRTE T=241, F=11613. PRIMID non-blank in 761 rows. PRIMRTE=T with PRIMID blank in 3 rows. Examples: LHOT78301 (PRIMID EVER78302, TERMREASON 12) and LHOT81103 (PRIMID LSHR81101, TERMREASON 12, 'Permit required for Lhotse in order to climb Lhotse Shar'). This shows that linked-permit expeditions often carry 'did not attempt' outcomes: 73 of the 265 TERMREASON=12 rows have a PRIMID. PRIMMEM T=299. PRIMREF T=636, F=7495, blank/NULL=3723."
+    },
+    {
+      "table": "exped",
+      "field": "TERMREASON",
+      "definition": "'Reason terminated', numeric N 02 (p61). Field note (p69): 'The primary reason that the expedition was terminated (there also may be other reasons as indicated in the TERMNOTE field).' It appears as 'Termination' on the Expedition Details screen (p16).",
+      "codes": "0 = Unknown; 1 = Success (main peak); 2 = Success (subpeak, foresummit); 3 = Success (claimed); 4 = Bad weather (storms, high winds); 5 = Bad conditions (deep snow, avalanching, falling ice, or rock); 6 = Accident (death or serious injury); 7 = Illness, AMS, exhaustion, or frostbite; 8 = Lack (or loss) of supplies, support or equipment; 9 = Lack of time; 10 = Route technically too difficult, lack of experience, strength, or motivation; 11 = Did not reach base camp; 12 = Did not attempt climb; 13 = Attempt rumored; 14 = Other. The climb was never really attempted or cannot be verified for codes 11 (did not reach BC), 12 (did not attempt climb) and 13 (attempt rumored). The success codes are 1, 2 and 3; 3 is 'claimed', i.e. not recognised.",
+      "page": "p61 (codes); p69 (definition); p16 (screen)",
+      "caveats": "Empirical value_counts: 0:152, 1:6671, 2:150, 3:22, 4:1420, 5:1184, 6:304, 7:496, 8:225, 9:98, 10:456, 11:67, 12:265, 13:12, 14:332 (no nulls). See SUCCESS1 for the full crosstab. Code 0 (Unknown) is concentrated in recent records: 100 in the 2010s, 46 in the 2020s, 5 in the 2000s, 1 in the 1970s. Code 14 has 229 rows in the 2010s (e.g. EVER15155 'Abandoned at base camp due to earthquake'). Code 11: HIGHPOINT=0 in 62/67 rows, BCDATE present in only 5. Code 12: HIGHPOINT=0 in 182/265, BCDATE present in 107, PRIMID non-blank in 73 (linked permits, e.g. Lhotse permits used by Everest teams). Code 13: 12 rows, all from 1949-1982, none with BCDATE, median TOTMEMBERS 0. Code 3: CLAIMED=T in 19/22. TERMREASON itself is a post-outcome field: codes 1-3 encode success, so it must not be a feature. It is also the variable to use for excluding non-attempts (11/12/13)."
+    },
+    {
+      "table": "exped",
+      "field": "SEASON",
+      "definition": "'Season', N 01 (p61). The season digit is also embedded in EXPID ('pppp-yys-nn', where s = season, p12). For age calculation the season start dates are Spring = Jan 1 + 60 days, Summer = Jan 1 + 151 days, Autumn = Jan 1 + 242 days, Winter = Jan 1 + 333 days (p70).",
+      "codes": "0 = Unknown; 1 = Spring; 2 = Summer; 3 = Autumn; 4 = Winter",
+      "page": "p61; p12; p70",
+      "caveats": "Empirical value_counts: 0:2, 1:5448, 2:117, 3:5932, 4:355. The two SEASON=0 rows are DHA149001 (1949, TERMREASON 13) and MARD67001 (1967, TERMREASON 1). SUCCESS1 T/F by season: 1: 3145/2303; 2: 44/73; 3: 3258/2674; 4: 155/200; 0: 0/2."
+    },
+    {
+      "table": "exped",
+      "field": "HOST",
+      "definition": "'Host country', N 01 (p61). The same code list is repeated on p46 (tabulation example).",
+      "codes": "0 = Unknown; 1 = Nepal; 2 = China; 3 = India",
+      "page": "p61; p46",
+      "caveats": "Empirical value_counts: 0:2 (CHOY14319, MAKA15107), 1:9514, 2:2269, 3:69. HOST x peak REGION: India (3) occurs only in REGION 1 (69 rows). China (2) occurs almost only in REGION 2 (2261 of 2269). Peak-level host location is a separate field, peaks.PHOST (0 Unclassified, 1 Nepal only, 2 China only, 3 India only, 4 Nepal & China, 5 Nepal & India, 6 Nepal, China & India; p60)."
+    },
+    {
+      "table": "exped",
+      "field": "NATION",
+      "definition": "'Principle nationality' [sic], C 20 (p61). NATION, COUNTRIES and members.CITIZEN 'use the name of the country at the time of the expedition' (p66-67). Name changes listed on p67: Czechoslovakia -> Czech Republic / Slovakia (1995); W Germany -> Germany (1990 Autumn); USSR -> Belarus, Estonia, Georgia, Kazakhstan, Latvia, Lithuania, Russia, Ukraine, Uzbekistan (1993); Yugoslavia -> Croatia, Macedonia, Serbia, Slovenia (1992).",
+      "codes": "Free-text country name, with no code list in the guide. Some values combine two countries with '/'.",
+      "page": "p61; p66-67",
+      "caveats": "Empirical: 103 distinct values, no blanks. Top values: USA 1332, Japan 1093, UK 1075, France 879, Spain 742, Italy 571, Germany 493, Switzerland 487, S Korea 445, Nepal 429, Austria 394, India 300, Poland 270, Australia 261, Russia 251, Canada 248, China 246, New Zealand 242, Czech Republic 159, Netherlands 144, W Germany 110, Yugoslavia 53. Combined values include 'W Germany/Iran' (5), 'Germany/Iran', 'Nepal/Australia', 'UK/USA', 'UK/Spain'. Harmonise historical names (e.g. W Germany -> Germany) if needed. Nepal-host vs China-host conventions differ for what counts as a member (see TOTMEMBERS)."
+    },
+    {
+      "table": "exped",
+      "field": "COUNTRIES",
+      "definition": "'Other countries', C 160 (p61): comma-separated list of the other nationalities on the expedition (shown as 'Other Cntrys' on p15, e.g. 'Austria, Spain, India, Japan, UK'). Country names are as of the time of the expedition (p66-67).",
+      "codes": "Free text, comma-separated.",
+      "page": "p61; p15; p66-67",
+      "caveats": "Empirical: non-blank in 4411 of 11854 rows."
+    },
+    {
+      "table": "exped",
+      "field": "TOTMEMBERS",
+      "definition": "'Nbr of members', N 02 (p62). Note (p69): 'The number of members on the expedition. For expeditions in Nepal, this is usually the number of foreign members listed on the permit or, in the case of Nepali expeditions, the number of members who are not hired. For expeditions in China (for which the permit total includes hired members), this number excludes hired members where known, except in a few cases of very large Chinese military expeditions, for which the number is inclusive of both hired and non-hired members.'",
+      "codes": "Integer count (field width 2, so max 99).",
+      "page": "p62; p69",
+      "caveats": "Empirical: mean 6.24, median 5, min 0, max 99, no nulls. 73 rows are 0 (TERMREASON 1:39, 12:15, 13:7, others 1-2 each). Zero probably means unknown rather than a true zero, but the guide does not say."
+    },
+    {
+      "table": "exped",
+      "field": "TOTHIRED",
+      "definition": "'Nbr of hired personnel (above BC)', N 02 (p62). Note (p69): 'The number of hired personnel who went above base camp or advanced base camp.'",
+      "codes": "Integer count (max 99).",
+      "page": "p62; p69",
+      "caveats": "Empirical: mean 3.35, median 2, max 99. Zero in 3975 rows. Per p69 a 0 is only a TRUE zero when NOHIRED=T (see NOHIRED). Possible leakage: it counts hired staff who actually went above BC, which is a realised, during-climb quantity, not a plan."
+    },
+    {
+      "table": "exped",
+      "field": "NOHIRED",
+      "definition": "'No hired personnel used (above BC)', L 01 (p62). Note (p69): 'There were no hired personnel above base camp. This field is needed to indicate that a value of zero in the TOTHIRED field is a true zero, not missing data.'",
+      "codes": "T = no hired personnel above BC (TOTHIRED 0 is real); F = hired personnel were used, or unknown.",
+      "page": "p62; p69",
+      "caveats": "Empirical: T=3672, F=8182. Crosstab with TOTHIRED==0: NOHIRED=T & TOTHIRED=0: 3662; NOHIRED=T & TOTHIRED>0: 10 (inconsistent); NOHIRED=F & TOTHIRED=0: 313 (= missing per p69); NOHIRED=F & TOTHIRED>0: 7869."
+    },
+    {
+      "table": "exped",
+      "field": "O2USED",
+      "definition": "'Oxygen used (Y/N)', L 01 (p62). Note (p69): 'Oxygen was used by at least one member of the expedition.' The guide gives no rule linking it to the other O2 flags. The p16 screen shows these Oxygen checkboxes: Not Used, Climbing, Descent, Sleeping, Medical, Used, Unknown, Taken (Not Used).",
+      "codes": "T/F",
+      "page": "p62; p69; p16",
+      "caveats": "Empirical (the rule is inferred, not stated in the guide): O2USED=T in 3541 rows. Every row with O2CLIMB, O2DESCENT, O2SLEEP or O2MEDICAL = T also has O2USED=T (0 exceptions). 16 rows have O2USED=T with none of those sub-flags (e.g. CTSE88101, EVER83402, CHOY09334). O2USED and O2NONE are never both T; O2USED and O2UNKWN are never both T. 121 rows have none of O2USED/O2NONE/O2UNKWN set (67 of them in the 2010s), which is effectively missing. In practice O2USED is about equal to (O2CLIMB or O2DESCENT or O2SLEEP or O2MEDICAL), plus 16 'used, details unknown' rows. O2USED rate is 43.1% among SUCCESS1=T and 13.2% among SUCCESS1=F. It records oxygen actually used during the expedition (ex post)."
+    },
+    {
+      "table": "exped",
+      "field": "O2NONE",
+      "definition": "'Oxygen not used (Y/N)', L 01 (p62). Note (p69): 'Oxygen was not used by any members of the expedition.'",
+      "codes": "T/F",
+      "page": "p62; p69",
+      "caveats": "Empirical: T=8181. It never co-occurs with O2USED. All 922 O2TAKEN=T rows also have O2NONE=T. 18 rows have O2NONE=T and O2UNKWN=T together."
+    },
+    {
+      "table": "exped",
+      "field": "O2CLIMB",
+      "definition": "'Oxygen climbing (Y/N)', L 01 (p62). Note (p69): 'Oxygen was used for climbing by at least one member of the expedition.'",
+      "codes": "T/F",
+      "page": "p62; p69",
+      "caveats": "Empirical: T=3188 (always with O2USED=T). Related flags: O2DESCENT T=158 ('not used for climbing, but used only in descent', p69); O2SLEEP T=1645; O2MEDICAL T=331; O2TAKEN T=922 ('brought for emergency use, but was not used', p70). O2DESCENT and O2MEDICAL describe events during the climb."
+    },
+    {
+      "table": "exped",
+      "field": "O2UNKWN",
+      "definition": "'Oxygen use unknown (Y/N)', L 01 (p62). Note (p70): 'The use of oxygen is unknown for this expedition.'",
+      "codes": "T/F",
+      "page": "p62; p70",
+      "caveats": "Empirical: T=29 (11 alone, 18 together with O2NONE=T). Another 121 rows have no O2 status flag at all, so treat them as unknown too."
+    },
+    {
+      "table": "exped",
+      "field": "COMRTE",
+      "definition": "'Commercial route (Y/N)', L 01 (p62). The p15 screen label is 'Primarily on commercial route'. The guide gives no further definition or criteria.",
+      "codes": "T/F; blank in the DBF (dbfread returns None) = not recorded.",
+      "page": "p62; p15",
+      "caveats": "Empirical: T=5862, F=3606, blank/None=2386 (raw byte ' '). The blanks are all before 2010: 1900s-1940s almost all blank, 1950s 145, 1960s 128, 1970s 288, 1980s 811, 1990s 683, 2000s 270, 2010s 0, 2020s 0. So missingness is a time proxy. On 8000m peaks: T 4289 / F 1483 / blank 751; on peaks under 8000m: T 1573 / F 2123 / blank 1635."
+    },
+    {
+      "table": "exped",
+      "field": "STDRTE",
+      "definition": "'8000m standard route (Y/N)', L 01 (p62). The p15 screen label is 'Primarily on standard route'. The guide gives no further definition.",
+      "codes": "T/F; blank = not recorded.",
+      "page": "p62; p15",
+      "caveats": "Empirical: T=5803, F=3835, blank=2216 (none in the 2010s or 2020s; 810 in the 1980s, 572 in the 1990s, 220 in the 2000s). On 8000m peaks (HEIGHTM>=8000): T 5796 / F 213 / blank 514. On other peaks: T only 7 / F 3622 / blank 1702. As the name says, it is effectively an 8000er-only flag."
+    },
+    {
+      "table": "exped",
+      "field": "CLAIMED",
+      "definition": "'Success claimed (Y/N)', L 01 (p61). The p15 screen label is 'Claim Unrecognized'. Note (p68): 'The expedition's claim of success has been disproved or is not generally recognized by the mountaineering community. Claimed successes are not counted as successes in the statistical reports and analyses.'",
+      "codes": "T = success claimed but NOT recognised; F = otherwise",
+      "page": "p61; p68; p15",
+      "caveats": "Empirical: T=31. TERMREASON=3 rows have CLAIMED=T in 19/22. CLAIMED=T & SUCCESS1=T in only 1 row (EVER08103, TERMREASON 1, SMTMEMBERS 5). Post-hoc assessment, so it is LEAKAGE."
+    },
+    {
+      "table": "exped",
+      "field": "DISPUTED",
+      "definition": "'Success disputed (Y/N)', L 01 (p61). The p15 screen label is 'Success Disputed or Unverified'. Note (p68): 'The expedition's claim of success is either unverified, has been disputed by another party (but the evidence is insufficient to not recognize the ascent), or is of a controversial style (such as using a helicopter during the ascent). In some cases, the ascent has been marked as disputed because the summit party disappeared ... Disputed successes are counted as successes in the statistical reports and analyses.'",
+      "codes": "T/F",
+      "page": "p61; p68; p15",
+      "caveats": "Empirical: T=63. 50 rows SUCCESS1=T, 13 rows SUCCESS1=F (e.g. KAG190301, LHOT81102, EVER15155; these may refer to success claims on other routes or members). By TERMREASON: 1:50, 4:4, 5:3, 7:2, 0/2/6/14: 1 each. Post-hoc, so LEAKAGE."
+    },
+    {
+      "table": "exped",
+      "field": "SMTDATE",
+      "definition": "'Date reached summit', D 08 (p61). Note (p68): 'The date that the expedition summited the peak the first time or reached its high point.' The p16 screen label is 'Smt/HP Date&Time'. SMTTIME is given in Nepal Standard Time (p68).",
+      "codes": "Date",
+      "page": "p61; p68; p16",
+      "caveats": "Empirical: missing in 810 rows, of which 39 are SUCCESS1=T and 771 SUCCESS1=F. Present for 4481 failed expeditions (date of the high point). Missing for 143/152 TERMREASON 0, 59/67 code 11, 194/265 code 12, 12/12 code 13. Both its value and its missingness leak the outcome."
+    },
+    {
+      "table": "exped",
+      "field": "SMTMEMBERS",
+      "definition": "'Nbr of members on summit', N 02 (p62). Note (p69): 'The number of members who summited the main peak. This excludes those expeditions marked as CLAIMED but does include those marked as DISPUTED.'",
+      "codes": "Integer count",
+      "page": "p62; p69",
+      "caveats": "Empirical: mean 2.12, max 39, zero in 5250 rows. SMTMEMBERS+SMTHIRED>0 in 6601/6602 SUCCESS1=T rows. Direct LEAKAGE."
+    },
+    {
+      "table": "exped",
+      "field": "SMTHIRED",
+      "definition": "'Nbr of hired personnel on summit', N 02 (p62). Note (p69): 'The number of hired members who summited the main peak. This excludes those expeditions marked as CLAIMED but does include those marked as DISPUTED.'",
+      "codes": "Integer count",
+      "page": "p62; p69",
+      "caveats": "Empirical: mean 1.37, max 48, zero in 7597 rows. Direct LEAKAGE."
+    },
+    {
+      "table": "exped",
+      "field": "HIGHPOINT",
+      "definition": "'Expedition high-point (m)', N 04 (p62). The p16 screen label is 'High Pt (m)'. The guide has no field note for it.",
+      "codes": "Metres; 0 appears to mean not recorded or no climbing (my inference, not stated in the guide).",
+      "page": "p62; p16",
+      "caveats": "Empirical: 0 in 551 rows, all SUCCESS1=F (TERMREASON 0: 142/152, 11: 62/67, 12: 182/265, 13: 8/12, 14: 58, 4: 49, 5: 26). HIGHPOINT equals the peak's HEIGHTM in 6547 of 6602 successes and in 94 failures (success on other routes or claimed ascents). Max 8850, while Everest's HEIGHTM is 8849, so older height values persist (Everest HIGHPOINT 8849 in 1536 rows). Strong LEAKAGE."
+    },
+    {
+      "table": "exped",
+      "field": "MDEATHS",
+      "definition": "'Nbr of member deaths', N 02 (p62). The guide has no field note. Cause and classification are given per member in members.DEATHTYPE/DEATHCLASS (p63, p72).",
+      "codes": "Integer count",
+      "page": "p62",
+      "caveats": "Empirical: mean 0.071, max 10, non-zero in 607 rows. An in-expedition outcome, so LEAKAGE (relates to TERMREASON 6)."
+    },
+    {
+      "table": "exped",
+      "field": "HDEATHS",
+      "definition": "'Nbr of hired personnel deaths', N 02 (p62). No field note.",
+      "codes": "Integer count",
+      "page": "p62",
+      "caveats": "Empirical: mean 0.029, max 11, non-zero in 232 rows. LEAKAGE."
+    },
+    {
+      "table": "exped",
+      "field": "CAMPS",
+      "definition": "'Nbr of high camps above BC', N 02 (p62). The p16 screen label is 'High Camps'. No field note. Free-text camp details are in CAMPSITES (C 252).",
+      "codes": "Integer count",
+      "page": "p62; p16",
+      "caveats": "Empirical: mean 2.26, median 2, 0 in 2422 rows, max 34. AMAD10304 has 34, but its CAMPSITES lists only about 5 camps, so it is likely an entry error. Other outliers (11-17) are multi-bivouac or siege climbs. The number of camps is realised during the climb (a team that turns back early sets fewer), so it is partial LEAKAGE."
+    },
+    {
+      "table": "exped",
+      "field": "ROPE",
+      "definition": "'Amt of fixed rope (meters)', N 04 (p62). The p16 screen label is 'Fixed Rope (m)'. No field note.",
+      "codes": "Metres",
+      "page": "p62; p16",
+      "caveats": "Empirical: 0 in 9998 of 11854 rows (84%), mean 167, max 8700. The guide does not say whether 0 means none or not recorded. Probably mostly not recorded, so use with care. Realised during the climb."
+    },
+    {
+      "table": "exped",
+      "field": "TOTDAYS",
+      "definition": "'Total number of days', N 03, marked '(calculated)' (p61). The p16 screen shows 'Arrived BC 03/04/1996, Left BC 28/05/1996, Total Days 55', so TOTDAYS = TERMDATE ('Date terminated', p61; labelled 'Left BC' on screen) minus BCDATE ('Date arrived at base camp').",
+      "codes": "Integer days",
+      "page": "p61; p16",
+      "caveats": "Empirical: equals TERMDATE-BCDATE in 8448 of the 8449 rows that have both dates. It is 0 when BCDATE is missing (1947/1948) and usually 0 when TERMDATE is missing (1429/1457). 3388 zeros in total, which are missing values, not true zeros. Max 280. Duration is only known at the end, so LEAKAGE."
+    },
+    {
+      "table": "exped",
+      "field": "SMTDAYS",
+      "definition": "'Nbr of days to summit / high-point', N 03, marked '(calculated)' (p61). The p16 screen label is 'Summit/HP Days' (50 = 23/05/1996 - 03/04/1996), so SMTDAYS = SMTDATE - BCDATE.",
+      "codes": "Integer days",
+      "page": "p61; p16",
+      "caveats": "Empirical: equals SMTDATE-BCDATE in 9770/9776 rows. It is 0 when BCDATE is missing (max 5 in that group) or SMTDATE is missing (130/130). 2179 zeros in total. Anomalies: MAKA96401 = 388, and 57 rows have SMTDAYS > TOTDAYS. LEAKAGE."
+    },
+    {
+      "table": "peaks",
+      "field": "HEIGHTM",
+      "definition": "'Height (m)', N 04 (p60). PEAKMEMO holds alternative summit heights from other sources (HMG-MT, HMG-Finn, Nepa, Schneider, etc.; p68).",
+      "codes": "Metres",
+      "page": "p60; p68",
+      "caveats": "Empirical: 503 peaks, min 5407, median 6530, max 8849 (Everest), no zeros or nulls. These are current heights, which can differ from heights recorded historically in HIGHPOINT (e.g. 8848/8850 vs 8849)."
+    },
+    {
+      "table": "peaks",
+      "field": "REGION",
+      "definition": "'Region', N 01 (p60). The guide gives no narrative note beyond the code list.",
+      "codes": "0 = Unclassified; 1 = Kangchenjunga-Janak; 2 = Khumbu-Rolwaling-Makalu; 3 = Langtang-Jugal; 4 = Manaslu-Ganesh; 5 = Annapurna-Damodar-Peri; 6 = Dhaulagiri-Mukut; 7 = Kanjiroba-Far West",
+      "page": "p60",
+      "caveats": "Empirical value_counts (peaks): 1:74, 2:137, 3:36, 4:42, 5:74, 6:49, 7:91 (code 0 unused). Expeditions per REGION (joined on PEAKID): 1:538, 2:7841, 3:225, 4:997, 5:1216, 6:809, 7:228. SUCCESS1 T/F by region: 1: 259/279; 2: 4723/3118; 3: 100/125; 4: 505/492; 5: 556/660; 6: 378/431; 7: 81/147. HIMAL nests in REGION as expected (e.g. Khumbu/Makalu/Rolwaling -> 2). One exception: one Damodar (HIMAL 3) peak is coded REGION 2."
+    },
+    {
+      "table": "peaks",
+      "field": "HIMAL",
+      "definition": "'Himal', N 02 (p60): the mountain sub-range.",
+      "codes": "0 = Unclassified; 1 = Annapurna; 2 = Api/Byas Risi/Guras; 3 = Damodar; 4 = Dhaulagiri; 5 = Ganesh/Shringi; 6 = Janak/Ohmi Kangri; 7 = Jongsang; 8 = Jugal; 9 = Kangchenjunga/Simhalila; 10 = Kanjiroba; 11 = Kanti/Palchung; 12 = Khumbu; 13 = Langtang; 14 = Makalu; 15 = Manaslu/Mansiri; 16 = Mukut/Mustang; 17 = Nalakankar/Chandi/Changla; 18 = Peri; 19 = Rolwaling; 20 = Saipal",
+      "page": "p60",
+      "caveats": "Empirical peaks per code: 1:28, 2:18, 3:27, 4:25, 5:21, 6:30, 7:14, 8:22, 9:30, 10:26, 11:23, 12:79, 13:14, 14:9, 15:21, 16:24, 17:18, 18:20, 19:48, 20:6 (code 0 unused)."
+    },
+    {
+      "table": "peaks",
+      "field": "PSTATUS",
+      "definition": "'Peak climbing status', N 01 (p60). This is the status as of the database release, not as of each expedition.",
+      "codes": "0 = Unknown; 1 = Unclimbed; 2 = Climbed",
+      "page": "p60",
+      "caveats": "Empirical: 1:117, 2:386 (0 unused). PSTATUS=1 peaks have no first-ascent year (PYEAR); PSTATUS=2 peaks have PYEAR in 380/386. LEAKAGE: expeditions on PSTATUS=1 peaks are 113 F / 3 T for SUCCESS1, and a first-ascent expedition makes its peak PSTATUS=2. For a time-respecting feature, derive 'peak already climbed before this expedition' from PYEAR/PSEASON/PEXPID."
+    },
+    {
+      "table": "peaks",
+      "field": "OPEN",
+      "definition": "'Peak open (Y/N)', L 01 (p60). Note (p67): 'The peak is on the Nepal government's approved list of peaks open to mountaineering expeditions.' UNLISTED (p67) = not on any Nepal government list, so not legally open; such peaks are still included in statistics.",
+      "codes": "T/F",
+      "page": "p60; p67",
+      "caveats": "Empirical: T=405, F=98. Combinations with TREKKING and UNLISTED: (OPEN T, TREK F, UNLISTED F) 404; (F,F,T) 62; (F,T,F) 32; (F,F,F) 3; (T,F,T) 1; (F,T,T) 1. This is the current status, not historical. SUCCESS1 T/F: OPEN=T 6401/5136; OPEN=F 201/116."
+    },
+    {
+      "table": "peaks",
+      "field": "TREKKING",
+      "definition": "'Trekking peak (Y/N)', L 01 (p60). Note (p67): 'The peak is on the Nepal government's approved list of trekking peaks. Trekking peaks are not included in the statistical reports and analyses after the year they were listed (see TREKYEAR). A few peaks such as Cholatse and Langshisa Ri that were once open have now been reclassified as trekking peaks.' p4: 'Data on expeditions to trekking peaks were limited to early attempts, first ascents, and major accidents.'",
+      "codes": "T/F; TREKYEAR = year the peak was added to the trekking-peak list (C 04)",
+      "page": "p60; p67; p4",
+      "caveats": "Empirical: T=33 peaks, with 167 expeditions (SUCCESS1 T=108, F=59). SELECTION BIAS (p4): trekking-peak expeditions are not a representative sample. Consider excluding expeditions after TREKYEAR, as the official statistics do."
+    }
+  ],
+  "leakage_notes": "The guide does not label any field as a leakage risk. This classification is mine, based on the guide's own definitions, and confirmed against the data.\n\n(A) Outcome fields, known only after the expedition ends:\n- TERMREASON: codes 1-3 are success codes (p61).\n- TERMNOTE, TERMDATE (p61).\n- SUCCESS2-4 and ASCENT1-4 (p61, p68).\n- CLAIMED and DISPUTED: post-hoc judgements about a success claim (p68).\n- SMTMEMBERS and SMTHIRED: summiters of the main peak (p69). Summiters > 0 in 6601/6602 SUCCESS1=T rows.\n- SMTDATE and SMTTIME: summit or high-point date (p68). Missing in 771 failures vs 39 successes, so even missingness leaks.\n- SMTDAYS and TOTDAYS: both calculated from SMTDATE/TERMDATE minus BCDATE (p61, p16).\n- HIGHPOINT (p62): equals peak height in 6547/6602 successes, and 0 only for failures.\n- MDEATHS and HDEATHS (p62).\n- OTHERSMTS, ACCIDENTS, ACHIEVMENT, ROUTEMEMO, CAMPSITES (p62).\n- TRAVERSE, SKI, PARAPENTE: descent style (p69).\n\n(B) Fields realised during the climb, so at least partly leaky:\n- CAMPS: number of high camps actually set above BC.\n- ROPE: fixed rope actually used.\n- TOTHIRED: hired staff who actually went above BC (p69). NOHIRED has the same issue.\n- All O2 flags: O2USED, O2CLIMB, O2SLEEP, O2DESCENT, O2MEDICAL, O2TAKEN, O2NONE, O2UNKWN record actual use during the expedition (p69-70). Example: O2USED is 43% among successes vs 13% among failures, partly because failing teams never get high enough to use oxygen.\n- BCDATE: its missingness flags TERMREASON 11.\n- PRIMRTE/PRIMMEM/PRIMID: linked-permit records are often TERMREASON 12.\n\n(C) Hidden leakage in pre-climb-looking fields:\n- ROUTE1 free text: 188 rows contain '(to NNNNm)', '(attempt rumored)' or '(success reported, not confirmed)'. All 188 have SUCCESS1=F.\n- COMRTE, STDRTE, PRIMREF: blanks only before 2010, so blank acts as a time proxy.\n- peaks.PSTATUS, OPEN, TREKKING, HEIGHTM: current status as of the release, not as of the expedition. PSTATUS=1 implies failure (113 F / 3 T), and a successful first ascent itself sets PSTATUS=2.\n\n(D) Fields that look safe before the climb:\n- From the expedition: PEAKID, YEAR, SEASON, HOST, NATION, COUNTRIES, TOTMEMBERS (permit roster, p69), AGENCY, LEADERS/SPONSOR.\n- From the peak, joined on PEAKID: HIMAL, REGION, HEIGHTM, PHOST.\n\nPopulation caveats:\n- TERMREASON 11 (did not reach BC), 12 (did not attempt climb) and 13 (attempt rumored) mean the climb never really started or cannot be verified. Together that is 344 rows (67 + 265 + 12), all with SUCCESS1=F. Consider excluding them, and TERMREASON 0 (Unknown, 152 rows, mostly 2010s-2020s, 151 of them SUCCESS1=F).\n- Trekking-peak records are selectively collected (p4).",
+  "not_found": [
+    "A definition of 'primary route'. The guide never uses the phrase. ROUTE1 is only called 'Climbing route 1' (p61), and 'primary' appears only in 'primary expedition' (PRIMID/PRIMRTE/PRIMMEM/PRIMREF, p62, p15). The data shows ROUTE1 is sometimes not the route of success: 82 rows have TERMREASON=1 and SUCCESS1=F but success on route 2-4.",
+    "A narrative field note or decision rule for SUCCESS1. For example, the guide does not say how SUCCESS1 relates to TERMREASON 1/2/3 or to subpeak/foresummit ascents. Only the table label (p61) and the screen (p15) exist.",
+    "A narrative definition or the criteria for COMRTE ('Commercial route' / 'Primarily on commercial route') and STDRTE ('8000m standard route' / 'Primarily on standard route'). Only the labels on p62 and p15 exist, and the guide does not explain the blank (NULL) values.",
+    "A narrative definition for PRIMRTE beyond the label 'Route info with primary exp (Y/N)' (p62) and the 'Info with Primary Expedition' box on p15.",
+    "Field notes for HIGHPOINT, CAMPS, ROPE, MDEATHS, HDEATHS, HEIGHTM, HIMAL, REGION and PSTATUS. Only the Appendix B labels and code lists exist (p60-62).",
+    "Whether 0 means 'unknown' or 'true zero' for numeric fields (HIGHPOINT, ROPE, CAMPS, TOTMEMBERS, TOTDAYS, SMTDAYS). The only exception is TOTHIRED, which is covered by NOHIRED (p69).",
+    "An explicit rule for setting O2USED from the sub-flags. The guide only says 'Oxygen was used by at least one member' (p69). The rule O2USED = CLIMB or DESCENT or SLEEP or MEDICAL is inferred from the data and has 16 exceptions.",
+    "The formula for the calculated fields TOTDAYS and SMTDAYS. They are only marked '(calculated)' on p61. The formulas TERMDATE-BCDATE and SMTDATE-BCDATE come from the p16 screenshot and were checked against the data.",
+    "A code list for NATION or COUNTRIES. They are free-text country names; only the list of historical name changes is given (p67).",
+    "Appendix G (report samples) and Appendix H (analysis samples). The guide says they are on the website (p41, p49), and they are not in this PDF. I did not download them because the task scope was the guide PDF."
+  ]
+}

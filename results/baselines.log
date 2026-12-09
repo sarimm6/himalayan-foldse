@@ -1,0 +1,21 @@
+[baselines] all data
+  all: majority=0.735, decision_tree=0.758, xgboost=0.777
+[baselines] era pre1990: 1798
+  era_pre1990: majority=0.000, decision_tree=0.577, xgboost=0.610
+[baselines] era 2010on: 4763
+  era_2010on: majority=0.778, decision_tree=0.822, xgboost=0.840
+[baselines] era 1950-1969: 265
+  era_1950-1969: majority=0.195, decision_tree=0.635, xgboost=0.650
+[baselines] era 1970-1989: 1479
+  era_1970-1989: majority=0.000, decision_tree=0.558, xgboost=0.604
+[baselines] era 1990on: 9560
+  era_1990on: majority=0.753, decision_tree=0.784, xgboost=0.798
+[baselines] no_oxygen_used: without ['oxygen_used']
+  no_oxygen_used: majority=0.735, decision_tree=0.725, xgboost=0.763
+[baselines] no_commercial_route: without ['commercial_route']
+  no_commercial_route: majority=0.735, decision_tree=0.760, xgboost=0.778
+[baselines] no_year: without ['year']
+  no_year: majority=0.735, decision_tree=0.756, xgboost=0.764
+[baselines] strict_preclimb: without ['oxygen_used', 'hired_staff', 'no_hired_staff']
+  strict_preclimb: majority=0.735, decision_tree=0.735, xgboost=0.758
+wrote results/baselines_cv.csv

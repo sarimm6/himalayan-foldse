@@ -1,0 +1,8 @@
+# Official FOLD-SE client (Wang & Gupta): https://github.com/hwd404/foldse_client
+foldse-client @ git+https://github.com/hwd404/foldse_client@fd38de3
+dbfread>=2.0.7
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+xgboost>=2.1
+matplotlib>=3.9

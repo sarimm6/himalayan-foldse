@@ -1,0 +1,2 @@
+exception,peak_id,peak,blocked_expeditions,success_rate_blocked,top_termreasons
+"ab1(X,'True') :- season(X,'spring'), not nationality(X,'Sweden'), not nationality(X,'Russia'), no_hired_staff(X,'no'), year(X,N2), N2>1983.0, N2=<2019.0.",AMAD,Ama Dablam,103,0.2815533980582524,"{1: 29, 5: 24, 4: 18}"

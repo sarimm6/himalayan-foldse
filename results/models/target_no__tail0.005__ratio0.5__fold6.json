@@ -1,0 +1,91 @@
+{
+  "algorithm": "foldse",
+  "asp": [
+    "success(X,'no') :- not oxygen_used(X,'yes'), not host(X,'China'), peak_height_m(X,N1), N1>7126.0, N1=<8586.0, team_size(X,N2), not(N2>5.0).",
+    "success(X,'no') :- not oxygen_used(X,'yes'), peak_height_m(X,N1), not(N1=<8586.0)."
+  ],
+  "flat_rules": [
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "no"
+      ],
+      "main_items": [
+        [
+          "oxygen_used",
+          "!=",
+          "yes"
+        ],
+        [
+          "host",
+          "!=",
+          "China"
+        ],
+        [
+          "peak_height_m",
+          ">",
+          7126.0
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          8586.0
+        ],
+        [
+          "team_size",
+          "!>",
+          5.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "no"
+      ],
+      "main_items": [
+        [
+          "oxygen_used",
+          "!=",
+          "yes"
+        ],
+        [
+          "peak_height_m",
+          "!=<",
+          8586.0
+        ]
+      ]
+    }
+  ],
+  "label": "success",
+  "num_attrs": [
+    "peak_height_m",
+    "year",
+    "team_size",
+    "hired_staff"
+  ],
+  "pos_val": "no",
+  "str_attrs": [
+    "season",
+    "region",
+    "host",
+    "nationality",
+    "oxygen_used",
+    "no_hired_staff",
+    "commercial_route"
+  ],
+  "training_metrics": {
+    "feature_count": 11,
+    "predicate_count": 7,
+    "ratio": 0.5,
+    "request_seconds": 4.23,
+    "row_count": 10222,
+    "rule_count": 2,
+    "tail": 0.005,
+    "training_seconds": 2.411196473054588
+  }
+}

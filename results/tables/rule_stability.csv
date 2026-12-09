@@ -1,0 +1,26 @@
+kind,item,folds
+feature,oxygen_used,10
+feature,commercial_route,10
+feature,peak_height_m,10
+feature,year,8
+feature,season,8
+feature,nationality,8
+feature,hired_staff,2
+feature,no_hired_staff,1
+feature,team_size,1
+literal,oxygen_used == 'yes',10
+literal,oxygen_used != 'yes',10
+literal,peak_height_m =< 7126,10
+literal,commercial_route == 'yes',10
+literal,year =< 2019,8
+literal,season == 'spring',8
+literal,year > 1983,6
+literal,nationality != 'Russia',6
+literal,nationality != 'Sweden',5
+literal,nationality != 'New Zealand',3
+literal,hired_staff > 0,2
+literal,year > 2006,2
+literal,no_hired_staff != 'yes',1
+literal,nationality != 'Australia',1
+literal,team_size =< 9,1
+first_rule,"success(X,'yes') :- oxygen_used(X,'yes').",10

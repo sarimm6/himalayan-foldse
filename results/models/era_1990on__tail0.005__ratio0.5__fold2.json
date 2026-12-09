@@ -1,0 +1,133 @@
+{
+  "algorithm": "foldse",
+  "asp": [
+    "success(X,'yes') :- oxygen_used(X,'yes').",
+    "success(X,'yes') :- not oxygen_used(X,'yes'), commercial_route(X,'yes'), peak_height_m(X,N1), N1=<7126.0, not ab1(X,'True').",
+    "ab1(X,'True') :- season(X,'spring'), not nationality(X,'Sweden'), not nationality(X,'New Zealand'), not nationality(X,'Japan'), not nationality(X,'Russia'), year(X,N2), N2>2006.0, N2=<2019.0, team_size(X,N3), N3=<11.0."
+  ],
+  "flat_rules": [
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "oxygen_used",
+          "==",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "ab_items": [
+        [
+          "ab1",
+          "==",
+          "True"
+        ]
+      ],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "oxygen_used",
+          "!=",
+          "yes"
+        ],
+        [
+          "commercial_route",
+          "==",
+          "yes"
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          7126.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "ab1",
+        "==",
+        "True"
+      ],
+      "main_items": [
+        [
+          "season",
+          "==",
+          "spring"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Sweden"
+        ],
+        [
+          "nationality",
+          "!=",
+          "New Zealand"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Japan"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Russia"
+        ],
+        [
+          "year",
+          ">",
+          2006.0
+        ],
+        [
+          "year",
+          "=<",
+          2019.0
+        ],
+        [
+          "team_size",
+          "=<",
+          11.0
+        ]
+      ]
+    }
+  ],
+  "label": "success",
+  "num_attrs": [
+    "peak_height_m",
+    "year",
+    "team_size",
+    "hired_staff"
+  ],
+  "pos_val": "yes",
+  "str_attrs": [
+    "season",
+    "region",
+    "host",
+    "nationality",
+    "oxygen_used",
+    "no_hired_staff",
+    "commercial_route"
+  ],
+  "training_metrics": {
+    "feature_count": 11,
+    "predicate_count": 12,
+    "ratio": 0.5,
+    "request_seconds": 3.79,
+    "row_count": 8604,
+    "rule_count": 3,
+    "tail": 0.005,
+    "training_seconds": 1.5034696105867624
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "algorithm": "foldse",
+  "asp": [
+    "success(X,'yes') :- not host(X,'India'), not nationality(X,'France'), not no_hired_staff(X,'no'), not region(X,'Kangchenjunga-Janak'), peak_height_m(X,N1), N1>6045.0, N1=<7132.0, year(X,N2), N2=<1968.0, not ab1(X,'True'), not ab2(X,'True').",
+    "success(X,'yes') :- peak_height_m(X,N1), N1=<6045.0, year(X,N2), N2=<1965.0.",
+    "ab1(X,'True') :- season(X,'spring'), not nationality(X,'UK'), peak_height_m(X,N1), N1=<6279.0.",
+    "ab2(X,'True') :- year(X,N2), N2=<1952.0, peak_height_m(X,N1), N1=<6279.0."
+  ],
+  "flat_rules": [
+    {
+      "ab_items": [
+        [
+          "ab1",
+          "==",
+          "True"
+        ],
+        [
+          "ab2",
+          "==",
+          "True"
+        ]
+      ],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "host",
+          "!=",
+          "India"
+        ],
+        [
+          "nationality",
+          "!=",
+          "France"
+        ],
+        [
+          "no_hired_staff",
+          "!=",
+          "no"
+        ],
+        [
+          "region",
+          "!=",
+          "Kangchenjunga-Janak"
+        ],
+        [
+          "peak_height_m",
+          ">",
+          6045.0
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          7132.0
+        ],
+        [
+          "year",
+          "=<",
+          1968.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "peak_height_m",
+          "=<",
+          6045.0
+        ],
+        [
+          "year",
+          "=<",
+          1965.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "ab1",
+        "==",
+        "True"
+      ],
+      "main_items": [
+        [
+          "season",
+          "==",
+          "spring"
+        ],
+        [
+          "nationality",
+          "!=",
+          "UK"
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          6279.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "ab2",
+        "==",
+        "True"
+      ],
+      "main_items": [
+        [
+          "year",
+          "=<",
+          1952.0
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          6279.0
+        ]
+      ]
+    }
+  ],
+  "label": "success",
+  "num_attrs": [
+    "peak_height_m",
+    "year",
+    "team_size",
+    "hired_staff"
+  ],
+  "pos_val": "yes",
+  "str_attrs": [
+    "season",
+    "region",
+    "host",
+    "nationality",
+    "oxygen_used",
+    "no_hired_staff",
+    "commercial_route"
+  ],
+  "training_metrics": {
+    "feature_count": 11,
+    "predicate_count": 14,
+    "ratio": 0.5,
+    "request_seconds": 0.65,
+    "row_count": 238,
+    "rule_count": 4,
+    "tail": 0.005,
+    "training_seconds": 0.010766922496259212
+  }
+}

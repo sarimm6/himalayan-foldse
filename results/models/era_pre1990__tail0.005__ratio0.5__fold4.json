@@ -1,0 +1,158 @@
+{
+  "algorithm": "foldse",
+  "asp": [
+    "success(X,'yes') :- not nationality(X,'India'), not nationality(X,'UK'), not nationality(X,'Yugoslavia'), host(X,'Nepal'), not nationality(X,'Canada'), not season(X,'summer'), not nationality(X,'other'), not commercial_route(X,'yes'), not nationality(X,'Austria'), not nationality(X,'S Korea'), peak_height_m(X,N1), N1>6395.0, N1=<6825.0, team_size(X,N2), N2=<12.0, year(X,N3), N3=<1986.0.",
+    "success(X,'yes') :- peak_height_m(X,N1), N1=<6344.0, not ab1(X,'True').",
+    "ab1(X,'True') :- region(X,'Kangchenjunga-Janak'), commercial_route(X,'')."
+  ],
+  "flat_rules": [
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "nationality",
+          "!=",
+          "India"
+        ],
+        [
+          "nationality",
+          "!=",
+          "UK"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Yugoslavia"
+        ],
+        [
+          "host",
+          "==",
+          "Nepal"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Canada"
+        ],
+        [
+          "season",
+          "!=",
+          "summer"
+        ],
+        [
+          "nationality",
+          "!=",
+          "other"
+        ],
+        [
+          "commercial_route",
+          "!=",
+          "yes"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Austria"
+        ],
+        [
+          "nationality",
+          "!=",
+          "S Korea"
+        ],
+        [
+          "peak_height_m",
+          ">",
+          6395.0
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          6825.0
+        ],
+        [
+          "team_size",
+          "=<",
+          12.0
+        ],
+        [
+          "year",
+          "=<",
+          1986.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [
+        [
+          "ab1",
+          "==",
+          "True"
+        ]
+      ],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "peak_height_m",
+          "=<",
+          6344.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "ab1",
+        "==",
+        "True"
+      ],
+      "main_items": [
+        [
+          "region",
+          "==",
+          "Kangchenjunga-Janak"
+        ],
+        [
+          "commercial_route",
+          "==",
+          ""
+        ]
+      ]
+    }
+  ],
+  "label": "success",
+  "num_attrs": [
+    "peak_height_m",
+    "year",
+    "team_size",
+    "hired_staff"
+  ],
+  "pos_val": "yes",
+  "str_attrs": [
+    "season",
+    "region",
+    "host",
+    "nationality",
+    "oxygen_used",
+    "no_hired_staff",
+    "commercial_route"
+  ],
+  "training_metrics": {
+    "feature_count": 11,
+    "predicate_count": 17,
+    "ratio": 0.5,
+    "request_seconds": 1.16,
+    "row_count": 1618,
+    "rule_count": 3,
+    "tail": 0.005,
+    "training_seconds": 0.40419849194586277
+  }
+}

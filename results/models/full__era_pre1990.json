@@ -1,0 +1,250 @@
+{
+  "algorithm": "foldse",
+  "asp": [
+    "success(X,'yes') :- not nationality(X,'UK'), host(X,'Nepal'), not nationality(X,'Canada'), not nationality(X,'Netherlands'), not nationality(X,'other'), not commercial_route(X,'yes'), not nationality(X,'Yugoslavia'), not nationality(X,'S Korea'), not season(X,'summer'), not nationality(X,'France'), peak_height_m(X,N1), N1>6395.0, N1=<6985.0, team_size(X,N2), N2=<12.0, hired_staff(X,N3), not(N3>9.0), year(X,N4), N4>1969.0, N4=<1974.0.",
+    "success(X,'yes') :- not nationality(X,'UK'), host(X,'Nepal'), not nationality(X,'Netherlands'), not nationality(X,'S Korea'), not nationality(X,'Canada'), commercial_route(X,'yes'), peak_height_m(X,N1), N1>6344.0, N1=<6985.0, team_size(X,N2), not(N2>13.0).",
+    "success(X,'yes') :- peak_height_m(X,N1), N1=<6344.0, not ab1(X,'True').",
+    "success(X,'yes') :- oxygen_used(X,'yes'), not host(X,'China'), year(X,N4), not(N4=<1974.0).",
+    "ab1(X,'True') :- region(X,'Kangchenjunga-Janak'), commercial_route(X,'')."
+  ],
+  "flat_rules": [
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "nationality",
+          "!=",
+          "UK"
+        ],
+        [
+          "host",
+          "==",
+          "Nepal"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Canada"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Netherlands"
+        ],
+        [
+          "nationality",
+          "!=",
+          "other"
+        ],
+        [
+          "commercial_route",
+          "!=",
+          "yes"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Yugoslavia"
+        ],
+        [
+          "nationality",
+          "!=",
+          "S Korea"
+        ],
+        [
+          "season",
+          "!=",
+          "summer"
+        ],
+        [
+          "nationality",
+          "!=",
+          "France"
+        ],
+        [
+          "peak_height_m",
+          ">",
+          6395.0
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          6985.0
+        ],
+        [
+          "team_size",
+          "=<",
+          12.0
+        ],
+        [
+          "hired_staff",
+          "!>",
+          9.0
+        ],
+        [
+          "year",
+          ">",
+          1969.0
+        ],
+        [
+          "year",
+          "=<",
+          1974.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "nationality",
+          "!=",
+          "UK"
+        ],
+        [
+          "host",
+          "==",
+          "Nepal"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Netherlands"
+        ],
+        [
+          "nationality",
+          "!=",
+          "S Korea"
+        ],
+        [
+          "nationality",
+          "!=",
+          "Canada"
+        ],
+        [
+          "commercial_route",
+          "==",
+          "yes"
+        ],
+        [
+          "peak_height_m",
+          ">",
+          6344.0
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          6985.0
+        ],
+        [
+          "team_size",
+          "!>",
+          13.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [
+        [
+          "ab1",
+          "==",
+          "True"
+        ]
+      ],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "peak_height_m",
+          "=<",
+          6344.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "oxygen_used",
+          "==",
+          "yes"
+        ],
+        [
+          "host",
+          "!=",
+          "China"
+        ],
+        [
+          "year",
+          "!=<",
+          1974.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "ab1",
+        "==",
+        "True"
+      ],
+      "main_items": [
+        [
+          "region",
+          "==",
+          "Kangchenjunga-Janak"
+        ],
+        [
+          "commercial_route",
+          "==",
+          ""
+        ]
+      ]
+    }
+  ],
+  "label": "success",
+  "num_attrs": [
+    "peak_height_m",
+    "year",
+    "team_size",
+    "hired_staff"
+  ],
+  "pos_val": "yes",
+  "str_attrs": [
+    "season",
+    "region",
+    "host",
+    "nationality",
+    "oxygen_used",
+    "no_hired_staff",
+    "commercial_route"
+  ],
+  "training_metrics": {
+    "feature_count": 11,
+    "predicate_count": 31,
+    "ratio": 0.5,
+    "request_seconds": 2.86,
+    "row_count": 1798,
+    "rule_count": 5,
+    "tail": 0.005,
+    "training_seconds": 0.9010227294638753
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "source": "\"The Himalaya by the Numbers: A Statistical Analysis of Mountaineering in the Nepal Himalaya, 1950-2024\", Third Edition, by Richard Salisbury, Elizabeth Hawley and Billi Bierling. Published by The Himalayan Database, Ann Arbor, Michigan, (c) 2025 (PDF created 28 Dec 2025, modified 4 Jan 2026). 253 PDF pages, 89,950,014 bytes. Downloaded from https://www.himalayandatabase.com/downloads/HimalayaByNbrs%20(1950-2024).pdf, linked from https://www.himalayandatabase.com/hbn2024.html, which in turn is linked from publications.html. Local copy: /tmp/claude-0/s/660257959911/scratchpad/research/hbn_pdf_1796755318/HimalayaByNbrs_1950-2024.pdf. The site HTML pages are in /tmp/claude-0/s/660257959911/scratchpad/research/hbn_pages_1796755312/. Text versions: /tmp/claude-0/s/660257959911/scratchpad/hbn_text/hbn_layout.txt (pdftotext -layout) and /tmp/claude-0/s/660257959911/scratchpad/hbn_text/hbn_plain.txt (plain). There are also one-file-per-PDF-page layout files at /tmp/claude-0/s/660257959911/scratchpad/hbn_text/pages/pNNN.txt. Rendered chart crops are in /tmp/claude-0/s/660257959911/scratchpad/hbn_render/. PAGE CONVENTION: the printed page number is the PDF page number minus 1 (for example, PDF p.51 = printed p.50). The book says its data are the Himalayan Database with the 2024 Autumn-Winter Update applied (PDF p.9 / printed p.8), one year behind the project's v2.75 Autumn-Winter 2025 data. Note: the hbn2024.html blurb calls it the \"second edition\", but the PDF title page reads \"Third Edition\" (PDF p.3).",
+  "facts": [
+    {
+      "topic": "oxygen",
+      "claim": "Members on summit bids at 8000m peaks, 1990-2024: on Everest, using supplementary oxygen raises the success rate from 35.7% without it to 84.1% with it. The authors call this gap probably very conservative, because the people who climb without oxygen are mostly the more experienced climbers (a selection bias).",
+      "numbers": "Everest members: 84.1% with O2 vs 35.7% without O2 (1990-2024)",
+      "page": "PDF p.208 / printed p.207; chart on PDF p.210 / printed p.209",
+      "quote": "especially for Everest where the use of oxygen boosts the success rate from 35.7% to 84.1%. This difference is probably very conservative, considering that climbing without oxygen is usually only done by the more experienced climbers."
+    },
+    {
+      "topic": "oxygen",
+      "claim": "Chart O-2a gives member success rates with and without supplementary oxygen for every 8000er, 1990-2024. Oxygen is higher on every peak, and the gap grows with altitude. The chart's own title says 'Members Above High Camp', but the caption under it says 'members above base camp'. The body text says 'above high camp on summit bids'.",
+      "numbers": "With O2 vs without O2: Annapurna I 80.9 vs 65.1; Manaslu 84.6 vs 60.8; Dhaulagiri I 75.0 vs 60.5; Cho Oyu 90.6 vs 70.1; Makalu 74.3 vs 52.5; Lhotse 90.2 vs 62.2; Kangchenjunga 72.9 vs 44.5; Everest 84.1 vs 35.7 (%)",
+      "page": "PDF p.210 / printed p.209 (values read from the chart's data labels)",
+      "quote": "Chart O-2a: Success rates with and without supplementary oxygen for members above base camp for 8000m peaks from 1990-2024"
+    },
+    {
+      "topic": "oxygen",
+      "claim": "On the 8000ers below 8200m, oxygen gives a statistically significant benefit only on Manaslu and Cho Oyu. The authors attribute this to the many less experienced climbers on those two peaks.",
+      "numbers": "8000ers under 8200m: Annapurna I, Manaslu, Dhaulagiri I, Cho Oyu",
+      "page": "PDF p.208 / printed p.207",
+      "quote": "For the lower peaks under 8200m, only on Manaslu and Cho Oyu is the use of oxygen significantly more beneficial, most likely due to the higher numbers of less experienced climbers attempting those two peaks."
+    },
+    {
+      "topic": "oxygen",
+      "claim": "Hired personnel, 1990-2024 (Chart O-2b): oxygen helps most on Everest and Lhotse.",
+      "numbers": "Hired, with O2 vs without O2: Annapurna I 96.8 vs 72.1; Manaslu 85.1 vs 72.1; Dhaulagiri I 88.2 vs 48.4; Cho Oyu 97.6 vs 87.3; Makalu 83.7 vs 54.5; Lhotse 95.8 vs 50.0; Kangchenjunga 83.9 vs 50.0; Everest 94.9 vs 58.8 (%)",
+      "page": "PDF p.210-211 / printed p.209-210",
+      "quote": "For hired personnel, the use of supplementary oxygen is most beneficial for Everest and Lhotse."
+    },
+    {
+      "topic": "oxygen",
+      "claim": "Deaths, members on summit bids at 8000ers, 1990-2024: oxygen use makes a significant difference to death rates only on Everest and Manaslu. Counting only members who reached the summit, Everest's death rate is 1.0% with oxygen and 6.9% without. One inconsistency: the text gives 0.2% for Manaslu with oxygen in Chart O-3a, but the O-3a data label reads 0.4. The 0.2 value appears in Chart O-3b.",
+      "numbers": "Everest: 1.3% with O2 vs 3.7% without. Manaslu (text): 0.2% vs 1.5%. Everest summiters: 1.0% vs 6.9%. Chart O-3a labels, with vs without O2: ANN1 0.7/3.3, MANA 0.4/1.5, DHA1 3.2/4.1, CHOY 0.4/0.6, MAKA 1.8/2.7, LHOT 0.6/1.9, KANG 3.2/5.3, EVER 1.3/3.7",
+      "page": "PDF p.211-212 / printed p.210-211",
+      "quote": "On Everest, climbers using oxygen have a death rate of 1.3% whereas climbers without oxygen have a death rate of 3.7%"
+    },
+    {
+      "topic": "oxygen",
+      "claim": "The share of 8000m ascents made without oxygen has fallen between the two periods, and it is lowest on the commercial routes, because commercial clients prioritize success. Commercial operators also require their guides to use oxygen. So in the data, oxygen use is strongly confounded with commercial routes.",
+      "numbers": "Member averages for ascents without O2. 8091-8188m group: 82.3% (1950-89) vs 46.0% (1990-2024). 8485-8586m group: 41.1% vs 30.9%. Everest members: 11.5% (1950-89); 1990-2024: 6.6% on non-commercial routes, 2.4% on commercial routes (hired 0.7%). Cho Oyu commercial route 53.7% vs non-commercial 88.6%. Manaslu commercial route 27.1% vs non-commercial 84.6%",
+      "page": "PDF p.208-209 / printed p.207-208 (Charts O-1a/b, read from chart labels)",
+      "quote": "most commercial clients are more interested in success than climbing style and route difficulty"
+    },
+    {
+      "topic": "season_winter",
+      "claim": "Expedition-level outcomes, all peaks, 1950-2024 (Table C-14, one primary termination reason per expedition): 'Success (Main Peak)' is 58.8% overall, 60.9% in spring, 58.1% in autumn and 43.9% in winter. Winter is significantly lower (p=.0001). Of all the book's tables, this one is closest to an expedition-success target.",
+      "numbers": "Successful expeditions / total: all seasons 6294/10697 (58.8%); spring 3020/4963 (60.9%); autumn 3105/5346 (58.1%); winter 138/314 (43.9%). Subpeak successes 1.2% and claimed successes 0.2% are counted separately.",
+      "page": "PDF p.51 / printed p.50",
+      "quote": "the probability of success in winter at 43.9 is significantly lower than in spring and autumn seasons (p=.0001)."
+    },
+    {
+      "topic": "season_winter",
+      "claim": "Why expeditions fail, by season: bad weather is much more common in winter, and bad conditions (deep snow, avalanches) are most common in autumn.",
+      "numbers": "Bad weather: winter 24.8% vs spring 12.9% and autumn 12.1% (p=.0002). Bad conditions: autumn 14.1% vs spring 6.6% (p<.0001). Weather plus conditions combined: winter 36.9%, autumn 26.2%, spring 19.5%, all seasons 23.5%",
+      "page": "PDF p.51-52 / printed p.50-51 (Tables C-14, C-15)",
+      "quote": "Winter as expected was the most difficult for climbing with a 36.9% (24.8+12.1) failure rate, while spring was the most favorable for climbing with only a 19.5% (12.9+6.6) failure rate."
+    },
+    {
+      "topic": "season_winter",
+      "claim": "Member ascent rates (summits / members above base camp) by season, all peaks, 1950-2024: spring and autumn are significantly above the mean and winter is significantly below it. The authors exclude summer from their later analyses.",
+      "numbers": "Spring 38.5% (10987/28541); autumn 36.5% (11732/32108); winter 22.2% (376/1695); summer 25.9% (90/347). The text gives a mean of 35.2%; Table A-7s gives 37.0% (23185/62691). Table A-7s p-values: spring <0.001, autumn 0.019, winter <0.001",
+      "page": "PDF p.65 / printed p.64; Table A-7s on PDF p.242 / printed p.241",
+      "quote": "the winter season of 22.2% are statistically significantly higher and lower than the mean ascent rate of 35.2% for all seasons"
+    },
+    {
+      "topic": "season_other",
+      "claim": "Season interacts strongly with altitude and with the specific peak. For 8000ers as a group spring beats autumn, but Cho Oyu, Manaslu and Ama Dablam do better in autumn. On Everest, autumn and winter success is very low.",
+      "numbers": "Member ascent rate, spring / autumn / winter: 6000ers 35.5/50.8/42.8; 7000ers 20.8/26.5/19.8; 8000ers 41.5/31.6/8.4; Everest 48.8/9.3/4.7; Cho Oyu 32.7/44.5/21.7; Manaslu 22.2/42.3/13.1; Ama Dablam 29.1/56.1/44.9; Lhotse 39.7/18.1/3.1; Makalu 32.6/8.6/3.0; Annapurna I 32.2/8.9/4.0",
+      "page": "PDF p.65-66 / printed p.64-65 (Table A-8)",
+      "quote": "Overall, the spring member ascent rates are higher for the 8000m peaks except for Cho Oyu and Manaslu, and lower for the 6000m and 7000m peaks."
+    },
+    {
+      "topic": "season_other",
+      "claim": "Seasonal effect by region: spring is better in the central and eastern regions, and autumn is better in the west.",
+      "numbers": "Member ascent rate, spring / autumn: Kanjiroba-Far West 15.5/29.8; Kangchenjunga-Janak 36.7/24.6; Manaslu-Ganesh 21.1/39.5; Khumbu-Makalu-Rolwaling 41.9/40.4 (Table A-9a)",
+      "page": "PDF p.68 / printed p.67",
+      "quote": "the spring season is more favorable in the central and eastern regions of Nepal, areas that are prone to heavy monsoon snowfall and avalanching, whereas the autumn season is more favorable in the western regions of Nepal."
+    },
+    {
+      "topic": "season_other",
+      "claim": "On the Everest commercial routes, the spring ascent rate has trended strongly upward since the early 1990s (better weather forecasting). The autumn ascent rate has dropped to essentially zero since 2000, apart from two exceptions.",
+      "numbers": "Autumn Everest commercial-route successes after 2000: one ski expedition in October 2006 (5 members summited) and one climber in October 2010",
+      "page": "PDF p.81 / printed p.80",
+      "quote": "The autumn ascent rate dropped off to zero after 2000, except for one successful south-side Everest skiing expedition in October 2006"
+    },
+    {
+      "topic": "season_winter",
+      "claim": "Winter activity: activity peaked in 1984-85. The early 1990s were the 'golden age' of winter climbing, and since then winter climbing has almost disappeared. The seasons are defined by month.",
+      "numbers": "Spring = March-May; autumn = September-November; winter = December-February; summer = June-August. 18 Japanese and South Korean teams climbed in winter in 1984-85",
+      "page": "PDF p.33 and p.37 / printed p.32 and p.36; PDF p.81 / printed p.80",
+      "quote": "Since the early 1990s winter climbing has declined to almost nil"
+    },
+    {
+      "topic": "commercial_route_or_era",
+      "claim": "Member ascent rates, commercial vs non-commercial routes on the four AMCE peaks (Table A-2). In 1990-2024 the commercial routes are far more successful, especially on Everest, Manaslu and Cho Oyu. Before 1990 the difference was smaller.",
+      "numbers": "1990-2024, commercial vs non-commercial: Ama Dablam 52.5 (4344/8268) vs 41.5; Manaslu 41.0 (1707/4162) vs 18.8; Cho Oyu 41.1 (2696/6554) vs 21.8; Everest 51.1 (6006/11761) vs 8.5 (61/716). 1950-1989: Ama Dablam 49.1 vs 41.7; Manaslu 13.3 vs 14.9; Cho Oyu 40.8 vs 18.7; Everest 10.7 vs 6.9",
+      "page": "PDF p.60 / printed p.59",
+      "quote": "Table A-2: Member ascents for Ama Dablam, Manaslu, Cho Oyu, and Everest"
+    },
+    {
+      "topic": "commercial_route_or_era",
+      "claim": "The 'AMCE commercial routes' are the Ama Dablam SW Ridge, Manaslu NE Face, Cho Oyu NW Ridge, and Everest S Col-SE Ridge and N Col-NE Ridge. In 1990-2024 they account for about 61% of everyone above base camp. Excluding them lowers the 1990-2024 member ascent rate for all peaks from 40.9% to 30.4%.",
+      "numbers": "1990-2024 all peaks: 40.9% (20518/50201). Excluding AMCE routes: 30.4% (5545/18241). AMCE share of climbers above BC: nearly 61%",
+      "page": "PDF p.58 and p.60 / printed p.57 and p.59",
+      "quote": "nearly 61% of all climbers above base camp were on the commercial routes of one of these peaks from 1990 to 2024"
+    },
+    {
+      "topic": "commercial_route_or_era",
+      "claim": "8000m member ascent rates by route, 1950-2024 (Table A-6as): the commercial routes are well above the same peaks' non-commercial routes and above the other 8000ers.",
+      "numbers": "Everest commercial 47.1% (6144/13053) vs non-commercial 7.5% (141/1872). Cho Oyu commercial 41.1% vs non-commercial 19.9%. Manaslu commercial 39.0% vs non-commercial 15.9%. All 8000ers excluding the Manaslu, Cho Oyu and Everest commercial routes: 27.6% (4655/16868). All 8000ers: 37.0%",
+      "page": "PDF p.241 / printed p.240; also PDF p.64 / printed p.63",
+      "quote": "The Manaslu, Cho Oyu, and Everest commercial routes by far enjoy the highest member ascent rates (39.0%, 41.1%, and 47.1%)"
+    },
+    {
+      "topic": "commercial_route_or_era",
+      "claim": "Expedition (team) ascent rates. Across all peaks, team ascent rates stayed roughly in the 50-70% range from 1970 even as team counts grew about twentyfold. On the Ama Dablam, Manaslu and Everest commercial routes, team ascent rates rose to over 80%. Chart A-14 has no data labels; read visually, the most recent years come close to about 80%.",
+      "numbers": "Teams per year: about 20 in the early 1970s, nearly 400 recently. Team ascent rate: 50-70% (all peaks); over 80% (Ama Dablam, Manaslu and Everest commercial routes)",
+      "page": "PDF p.76 / printed p.75 (Charts A-14, A-15a-d)",
+      "quote": "the team ascent rates during this period have remained relatively steady in the 50-70% range"
+    },
+    {
+      "topic": "commercial_route_or_era",
+      "claim": "The share of members who summit on successful teams has risen. This reflects commercial teams focusing on getting each individual paying client to the top, where earlier teams worked to put a few chosen members on the summit.",
+      "numbers": "All peaks: about 30% (early 1970s) to over 60% (2007). Everest: under 25% (1970s-80s) to nearly 80% (by 2019)",
+      "page": "PDF p.76 and p.81 / printed p.75 and p.80",
+      "quote": "commercial teams placing a greater emphasis on individual paying clients rather than a team effort to place a few chosen members on top"
+    },
+    {
+      "topic": "eras_over_time",
+      "claim": "Member ascent rates by 5-year period, all peaks (Chart A-10), with values read from the chart's data labels. The rates stay flat at about 16-26% from 1965 to 1989, then rise steadily after 1990. Over time the AMCE commercial routes pull away from all other routes.",
+      "numbers": "All peaks: 1950-54 16.7; 55-59 26.0; 60-64 32.3; 65-69 21.2; 70-74 16.7; 75-79 24.5; 80-84 21.3; 85-89 20.2; 90-94 26.3; 95-99 32.1; 2000-04 36.7; 05-09 42.2; 10-14 41.3; 15-19 50.3; 20-24 49.0. Excluding AMCE routes: 19.2, 28.0, 35.2, 21.3, 19.4, 25.7, 21.2, 19.7, 23.7, 23.7, 26.7, 31.6, 28.4, 35.4, 37.4. AMCE commercial routes: 6.3, 17.8, 11.5, 20.6, 6.1, 18.0, 21.8, 22.2, 29.8, 38.6, 43.2, 47.3, 48.7, 58.6, 55.5",
+      "page": "PDF p.70 / printed p.69 (Chart A-10); text on PDF p.69 / printed p.68",
+      "quote": "The widening gap between the ascents rates for the AMCE commercial routes (in green) and all peaks without the AMCE commercial routes (in red) illustrates the increasing success of commercial climbing since the mid-1980s."
+    },
+    {
+      "topic": "eras_over_time",
+      "claim": "Over time, only the 8000ers show a strong rising trend; 6000ers and 7000ers stay roughly flat. The chart labels show 52.2% for 2020-24 (55.4% for 2015-19), slightly below the text's 'above 56% by 2024'.",
+      "numbers": "Text: 6000ers 40-50%, 7000ers 20-30%; 8000ers about 5% in 1970, 40% after 2005, above 56% by 2024. Chart A-11 labels for 8000ers: 1950-54 4.5; 70-74 6.5; 75-79 17.1; 80-84 14.4; 85-89 15.6; 90-94 21.4; 95-99 29.6; 2000-04 35.3; 05-09 42.7; 10-14 46.3; 15-19 55.4; 20-24 52.2",
+      "page": "PDF p.69-70 / printed p.68-69 (Chart A-11)",
+      "quote": "Only for the 8000ers has there been a steady increase since 1970, starting at about 5% in 1970 increasing to 40% after 2005, and then to above 56% by 2024"
+    },
+    {
+      "topic": "eras_over_time",
+      "claim": "Comparing the two main periods used throughout the book, the member ascent rate for all peaks almost doubled from 1950-1989 to 1990-2024.",
+      "numbers": "1950-1989: 21.4% (2667/12490). 1990-2024: 40.9% (20518/50201)",
+      "page": "PDF p.58 / printed p.57 (Table A-1)",
+      "quote": "Table A-1: Member ascents for peak altitude ranges (6000-8850m)"
+    },
+    {
+      "topic": "eras_over_time",
+      "claim": "Era-related measurement bias: on the large early expeditions, many members went above base camp only to support the team and never had a chance at the summit. Nowadays nearly every paying member aims for the summit. This deflates early-era member ascent rates.",
+      "numbers": "none",
+      "page": "PDF p.69 / printed p.68",
+      "quote": "Many of the larger expeditions from the earlier years often had members that went above base camp to assist the primary summit team with the knowledge that they would never have a chance for the summit themselves."
+    },
+    {
+      "topic": "peak_height",
+      "claim": "Peak height: before 1990, member ascent rates fell steadily as altitude rose. After 1990 the commercial routes on the 8000ers broke that pattern. With the AMCE routes removed, the 1990-2024 decline is partly restored, though not monotonic: 8000-8850m still beat 7000-7999m.",
+      "numbers": "1950-1989 by band: 6000-6499m 47.9%; 6500-6999 40.4; 7000-7499 24.6; 7500-7999 17.7; 8000-8499 16.5; 8500-8850 12.5. 1990-2024 all routes: 46.2, 48.8, 28.6, 12.6, 36.8, 46.5. 1990-2024 excluding AMCE: 46.2, 31.7, 28.6, 12.6, 26.8, 37.1",
+      "page": "PDF p.58 / printed p.57 (Table A-1, Chart A-1 on PDF p.59)",
+      "quote": "drop steadily to 12.5% as peak height increases to 8850m suggesting as would be expected that the higher the peak, the more difficult it is to summit."
+    },
+    {
+      "topic": "peak_height",
+      "claim": "Member ascent rates by altitude class, 1950-2024 (Table A-3s): 7000ers are the hardest, 6000ers the easiest, and 8000ers as a group equal the all-peak mean, because the commercial routes lift them.",
+      "numbers": "All 6000ers 47.5% (6599/13887); all 7000ers 24.7% (2986/12068); all 8000ers 37.0% (13602/36736); all peaks 37.0% (23187/62691). Ama Dablam 51.9; Everest 42.1; Cho Oyu 40.0; Manaslu 37.7; Annapurna I 20.7; Dhaulagiri I 21.5; Makalu 24.5",
+      "page": "PDF p.238 / printed p.237",
+      "quote": "Table A-3s: Member ascent rates for popular peaks from 1950-2024 with more than 1000 members above base camp"
+    },
+    {
+      "topic": "peak_height",
+      "claim": "On every major 8000er except Annapurna I and Kangchenjunga, the standard route is significantly easier than the non-standard routes.",
+      "numbers": "Standard routes: ANN1 N Face; MANA NE Face; DHA1 NE Ridge; CHOY NW Ridge; MAKA Makalu La-NW Ridge; LHOT W Face; KANG SW Face; EVER S Col-SE Ridge and N Col-NE Ridge",
+      "page": "PDF p.64 / printed p.63 (Chart A-6b)",
+      "quote": "The standard routes are significantly easier on all of them except for Annapurna 1 and Kangchenjunga."
+    },
+    {
+      "topic": "team_size_or_hired_staff",
+      "claim": "On 8000ers, small teams (3 members or fewer) did better than larger teams, especially single climbers on non-commercial routes. On the Cho Oyu and Everest commercial routes, team size made much less difference.",
+      "numbers": "Team size bins in Chart A-37a: 1, 2-3, 4-5, ..., >35 (no data labels). The spike for 26-35 members includes a 32-member 1989 USSR Kangchenjunga team on which 27 summited",
+      "page": "PDF p.115 / printed p.114",
+      "quote": "Teams with fewer members (3 and under) did better than larger teams, especially single climbers on the 8000m non-commercial routes."
+    },
+    {
+      "topic": "team_size_or_hired_staff",
+      "claim": "Hired-to-member ratio: on the Manaslu and Everest commercial routes, 0.50-2.99 hired per member did best, with 1.50-2.49 optimal. Teams with no hired staff or a ratio below 0.50 did worse. Read visually from Chart A-37b (no data labels), the 'No Hired' bars are about 21-37% and the 1.00-1.49 bars about 34-58%.",
+      "numbers": "Optimal 1.50-2.49 hired per member; worse below 0.50. Members above BC per ratio bin: No Hired 6480; 0.01-0.49: 8692; 0.50-0.99: 9087; 1.00-1.49: 8153; 1.50-1.99: 2118; 2.00-2.49: 967; 2.50-2.99: 377; 3.00-3.49: 172; 3.50-3.99: 35",
+      "page": "PDF p.116 / printed p.115 (Chart A-37b)",
+      "quote": "teams with .50 to 2.99 hired per member fared the best with 1.50-2.49 being the optimal ratios for success."
+    },
+    {
+      "topic": "team_size_or_hired_staff",
+      "claim": "Everest 1990-2024: teams with few or no hired staff had lower ascent rates. The book puts the optimum hired:member ratio for success at 3:1 to 4:1, while 1:1 to 2:1 is safer. Note: the sentence names Chart A-38b, which is an Everest chart, but says 'for all peaks'.",
+      "numbers": "Optimal for success 3:1 to 4:1; safer 1:1 to 2:1; typical Everest commercial practice about 1:1 to 1:2",
+      "page": "PDF p.116 / printed p.115",
+      "quote": "Chart A-38b shows that for all peaks a hired/members ratio from 3:1 to 4:1 to be the optimum for success. However, it will be shown later in the death analysis chapter that a lower ratio of 1:1 to 2:1 is safer in terms of death risk."
+    },
+    {
+      "topic": "team_size_or_hired_staff",
+      "claim": "The effect is not monotonic: very large teams, or teams with too much hired support, had falling ascent rates. The Death chapter restates the optimum for success as 1-3 members with a ratio of 1 or more hired per member.",
+      "numbers": "Declines above 35 members or hired above BC; optimum 1-3 members with ratio of 1 or more",
+      "page": "PDF p.117 / printed p.116; PDF p.192 / printed p.191",
+      "quote": "the optimal team size for success was 1-3 members with abundant hired personnel support (a ratio of 1 or more hired per member)"
+    },
+    {
+      "topic": "team_size_or_hired_staff",
+      "claim": "Team size and hired-staff ratio have changed a lot over time, so both are confounded with era. A caveat: Nepalese operators now bundle individual clients into larger teams, which blurs the line between small and large teams.",
+      "numbers": "Average members per team: 11 in 1976-77 to fewer than 5 from 2004-05. Everest: 34 in 1972-73. Hired per member, all peaks: nearly 0.8 (1973-74), about 0.3 (mid-1980s), back to 1.0 (last 10 years). Everest: above 2.0 (1974-75), 0.4 (1986-87), rising since",
+      "page": "PDF p.48 / printed p.47; caveat repeated on PDF p.76 / printed p.75",
+      "quote": "many teams are now managed by Nepalese operators who bundle together individual or small groups of clients into larger teams that climb in a semi-coordinated manner. This blurs the distinction between small and larger teams."
+    },
+    {
+      "topic": "nationality",
+      "claim": "Member ascent rates by citizenship, all peaks, 1950-2024 (Table A-36; countries with at least 125 members above BC), against a mean of 37.0%. Rates range from 67.3% to 15.5%.",
+      "numbers": "Top: China (non-Tibetan) 67.3 (1243/1846); USSR 63.6; Kazakhstan 59.2; Nepal (Sherpa) 55.6; Ecuador 55.3; Ukraine 52.8; Nepal (non-Sherpa) 51.7; Iran 51.4; China (Tibetan) 51.0; Russia 50.7; India 48.0. Large countries: USA 38.9 (2627/6759); Germany 37.1; Switzerland 37.2; UK 34.9; Japan 33.5; Austria 33.4; France 31.6; Italy 27.5; Spain 26.2. Bottom: S Korea 23.2; Yugoslavia 20.2; Czechoslovakia 15.5",
+      "page": "PDF p.114 / printed p.113",
+      "quote": "Table A-36: Member ascents by citizenship from 1950-2024"
+    },
+    {
+      "topic": "nationality",
+      "claim": "Everest member ascent rates by citizenship, 1950-2024 (countries with at least 35 members above BC), against a mean of 42.1%.",
+      "numbers": "China (non-Tibetan) 68.2; Ecuador 61.4; Ukraine 60.3; Russia 59.4; Nepal (Sherpa) 55.3; India 51.8; USA 44.0 (1078/2452); UK 41.8; Germany 39.5; Japan 31.4; France 29.0; Italy 22.8; S Korea 20.7; Spain 17.8; Czechoslovakia 6.7",
+      "page": "PDF p.114 / printed p.113",
+      "quote": "Mean Ascent Rate 42.1"
+    },
+    {
+      "topic": "nationality",
+      "claim": "The authors explain the nationality differences mainly by what each group attempts (selection effects) rather than by nationality as such. Soviet-bloc teams mostly attempted 8000ers or hard 7000m routes. The Japanese are near average over all ages but do well at older ages. Sherpas and Tibetans who are full members outperform their countrymen.",
+      "numbers": "none",
+      "page": "PDF p.113 / printed p.112",
+      "quote": "The climbers from the Soviet-bloc countries (e.g., USSR, Russia, Kazakhstan, Ukraine, Georgia) have done remarkably well because many expeditions from those countries have attempted only the 8000m peaks or difficult routes on the 7000m peaks"
+    },
+    {
+      "topic": "host_side_nepal_vs_china",
+      "claim": "Everest commercial routes, 1990-2024: the South side (Nepal, S Col-SE Ridge) has higher member ascent rates than the North side (Tibet/China, N Col-NE Ridge). This holds both from base camp and from high camp, and the gap is especially large in autumn. No overall all-peaks success comparison between Nepal and China as host was found.",
+      "numbers": "Above base camp, spring/autumn/winter: South 58.2/18.8/0.0; North 47.4/2.4/0.0. Above high camp: South 85.8/57.6/0.0; North 78.3/14.9/0.0. All peaks above BC: 42.5/40.0/27.9; above HC: 77.0/79.2/74.6",
+      "page": "PDF p.126 / printed p.125 (Table A-43)",
+      "quote": "Table A-43: Ascent rates for members that went above base camp and went above high camp from 1990-2024"
+    },
+    {
+      "topic": "host_side_nepal_vs_china",
+      "claim": "Background on host side: China opened to foreigners in 1979/1980 (Everest north) and 1987 (Cho Oyu NW ridge). After 1996 the north side of Everest was more popular because of lower Chinese permit fees. The 2008 Tibet closure (and unrest in 2009) shifted teams to the south side of Everest and from Cho Oyu to Manaslu, and Cho Oyu team ascent rates fell sharply in 2008.",
+      "numbers": "Tibet closed spring 2008 until September 2008; Cho Oyu NW ridge from Tibet since 1987",
+      "page": "PDF p.12 / printed p.11; PDF p.18 / printed p.17; PDF p.76 / printed p.75",
+      "quote": "After 1996, the north side became more popular due in part to the smaller permit fees charged by the Chinese government"
+    },
+    {
+      "topic": "region_or_specific_peaks",
+      "claim": "Expedition success (main peak) by region, all seasons, 1950-2024 (Table C-15): Khumbu is the highest. Bad weather and conditions hit the central regions (Dhaulagiri, Annapurna, Manaslu) hardest.",
+      "numbers": "Success %: Khumbu 63.1; Kangchenjunga 53.8; Manaslu 51.9; Dhaulagiri 49.4; Annapurna 48.3; Langtang 47.4; Far West 46.3. Weather and conditions failures: Dhaulagiri 32.6, Annapurna 32.5, Manaslu 29.8, Khumbu 20.5",
+      "page": "PDF p.52 / printed p.51",
+      "quote": "Bad weather and bad conditions are more prevalent in the central Nepal regions of Dhaulagiri, Annapurna, and Manaslu."
+    },
+    {
+      "topic": "data_recording_bias",
+      "claim": "The authors say data are most complete for 1990-2024, which is why the individual-termination and high-camp analyses are limited to that period. In Table C-17, 17.3% of member outcomes above base camp are 'Unspecified' (insufficient information).",
+      "numbers": "Unspecified: 7419 of 42782 (17.3%) members above BC, 1990-2024. Autumn 20.3%, spring 14.2%, winter 18.0%",
+      "page": "PDF p.54-55 / printed p.53-54; PDF p.120 / printed p.119",
+      "quote": "(The Himalayan Database has the most complete data for this period)."
+    },
+    {
+      "topic": "data_recording_bias",
+      "claim": "The line between member and hired is unreliable for Chinese and Tibetan teams, and counts for some large Chinese national expeditions are estimates. Chinese death rates may be misleading for the same reason.",
+      "numbers": "none",
+      "page": "PDF p.113 / printed p.112; PDF p.10 / printed p.9; PDF p.192 / printed p.191",
+      "quote": "the data for some of the larger Chinese national expeditions are only estimates."
+    },
+    {
+      "topic": "data_recording_bias",
+      "claim": "How ascents are counted: disputed ascents count as successes; claimed but unrecognized ascents and subpeak ascents do not, except on Manaslu, where the fore-summit (8125m) counts as success. Repeat ascents by the same climber in the same season are counted each time. Hired staff are left out of ascent rates because many never intended to summit.",
+      "numbers": "Repeat same-season ascents = 1.25% of total; Manaslu true summit 8163m vs fore-summit 8125m",
+      "page": "PDF p.58 / printed p.57; PDF p.63 / printed p.62",
+      "quote": "Disputed ascents, as marked in The Himalayan Database, are counted in the ascent totals. Claimed, but unrecognized ascents, and ascents of subpeaks (other than for Manaslu) are excluded from the ascent totals."
+    },
+    {
+      "topic": "data_recording_bias",
+      "claim": "Coverage gaps. For trekking peaks the database generally records only first ascents or unusual events, so the book leaves them out. Pre-1950 expeditions and peaks entirely outside Nepal (Changtse, Kabru Dome) are also excluded. Activity counts for some early years are inflated by expeditions that attempted several peaks.",
+      "numbers": "Trekking peaks excluded from 1978 (the first 18 designated) or from the year each was added. The 1954 count of 122 members above BC is inflated by one Hillary expedition that attempted seven peaks",
+      "page": "PDF p.8 / printed p.7; PDF p.10-12 / printed p.9-11",
+      "quote": "For trekking peaks, The Himalayan Database generally records only first ascents or unusual events such as new routes, exceptional climbs, or major accidents."
+    },
+    {
+      "topic": "data_recording_bias",
+      "claim": "Cause-of-death data may under-record AMS. Hired personnel are not on Nepalese climbing permits, and the database tracks only how many hired personnel went above base camp.",
+      "numbers": "AMS is the primary cause in 10.9% of all deaths (119/1093)",
+      "page": "PDF p.162 / printed p.161; PDF p.10 / printed p.9",
+      "quote": "AMS may be a hidden factor that was not known or accurately reported"
+    },
+    {
+      "topic": "other",
+      "claim": "Statistical method and internal inconsistencies to keep in mind. The book uses Yates' chi-square with p<0.05 and does not adjust for multiple comparisons. The 'mean for all peaks' is printed as both 37.0% and 36.0% in the same paragraph (PDF p.61), and the all-season mean as 35.2% in the text vs 37.0% in Table A-7s.",
+      "numbers": "p<0.05; adjusted-Wald 95% confidence intervals",
+      "page": "PDF p.9 / printed p.8; PDF p.237 / printed p.236; PDF p.61 / printed p.60",
+      "quote": "We did not adjust p-values for having done multiple comparisons."
+    }
+  ],
+  "era_definitions": "Confirmed exactly as the user stated: \"1950-1969 \u2013 the expeditionary period\", \"1970-1989 \u2013 the transitional period\", \"1990-2024 \u2013 the commercial period\" (Introduction, PDF p.6 / printed p.5; also on hbn2024.html). An earlier \"exploratory period\" (Everest in the 1920s-30s, Kangchenjunga in the 1930s) is excluded from all analyses. Expeditionary period: began in 1950 with Nepal's opening; large teams (8 or more members), siege-style, many Sherpas. Transitional period: alpine-style climbing gradually replaced expedition style; 1978 Messner/Habeler ascent without oxygen; hard new routes. Commercial: \"The commercial era began in the early 1980s\" with the DAV Summit Club (Annapurna IV, Baruntse), and \"by the 1990s commercial Himalayan climbing was in full motion\" (PDF p.7 / printed p.6). Big commercial outfitters were founded in 1990-1994. Practical note: most tables compare only two periods, 1950-1989 vs 1990-2024, often with the AMCE commercial routes split out (Tables A-1, A-2, A-25, C-12). Time charts use 5-year bins (Charts A-10, A-11). Other relevant dates: Nepal closed its peaks in 1966-1968 and reopened in 1969; China opened Everest north to foreigners in 1979/1980 and the Cho Oyu NW ridge in 1987; Tibet closed in 2008; the 2014 Icefall avalanche and 2015 earthquake disrupted those seasons; COVID followed.",
+  "success_definition": "The book has three success measures, none of them the database field SUCCESS1. (1) MEMBER ASCENT RATE, the main measure: member summits divided by members who went above base camp. Appendix A (PDF p.218 / printed p.217) gives \"Mbr Smt Rate \u2013 success rate for members (Mbr Smts / Mbrs Above BC)\". For routes where reaching it takes no technical skill, it counts from advanced base camp instead: Cho Oyu Chinese BC at 5700m, Everest north ABC at 6400m; on the Everest south side it counts from the 5350m base camp (PDF p.10 / printed p.9). Ascent rates cover members only, because many hired staff go above BC with no intent to summit. Disputed ascents count. Claimed but unrecognized ascents and subpeaks do not, except the Manaslu fore-summit. Repeat ascents in the same season count each time (PDF p.58 / printed p.57). The Introduction (PDF p.8 / printed p.7) says rates are based on people above base camp rather than per expedition or per summiter, to avoid \"wildly exaggerated\" rates. (2) EXPEDITION-LEVEL OUTCOME: each expedition gets one primary termination reason (Table C-14, PDF p.51 / printed p.50), with \"Success (Main Peak)\", \"Success (Subpeak)\" and \"Success (Claimed)\" as separate categories. Expeditions that never attempted to climb are left out, and so are members who did not reach or did not climb above BC. Main-peak success is 58.8% over 10,697 expeditions, 1950-2024. (3) TEAM ASCENT RATE: the share of teams in a year with at least one summit (Charts A-14, A-15a-d; this definition is inferred from usage, as no explicit definition was found). COVERAGE: all expeditions 1950-2024 to peaks officially open in Nepal plus a few other major peaks, including both sides of border peaks (Everest, Cho Oyu, Makalu, Kangchenjunga, from the Chinese and Indian sides). Excluded: trekking peaks (from 1978 or the year each was designated), peaks entirely outside Nepal (Changtse, Kabru Dome), and pre-1950 expeditions. Data: Himalayan Database with the 2024 Autumn-Winter update (PDF p.8-10 / printed p.7-9).",
+  "not_found": [
+    "The book never uses the exped.SUCCESS1 / 'primary route success' field or any route-1 definition. Its expedition-level success is the primary termination reason 'Success (Main Peak)' (Table C-14).",
+    "No statement that hired staff are recorded only when significant. The book says the database 'tracks the numbers of hired personnel that went above base camp', that hired staff are not on Nepalese permits but sometimes are on Chinese ones, and that for trekking peaks only first ascents or unusual events are recorded.",
+    "No explicit statement about unreported failed attempts in general. The closest are: unauthorized climbs of minor peaks in 1966-68 (PDF p.12), Cho Oyu teams crossing the Nangpa La illegally in 1980-86 (PDF p.71), 'Unspecified' member outcomes (17.3%), and AMS possibly under-reported.",
+    "No table of EXPEDITION-level success rates by commercial vs non-commercial, by nationality, by team size, by oxygen use or by host country. All of those comparisons use member ascent rates. Team ascent rates appear only in Charts A-14/A-15a-d, which have no data labels; the text says '50-70%' for all peaks and 'over 80%' for the Ama Dablam, Manaslu and Everest commercial routes.",
+    "No success rates for the three-era split (1950-69 / 1970-89 / 1990-2024) as such. The tables use 1950-1989 vs 1990-2024, and the charts use 5-year bins (the Chart A-10 and A-11 values given above were read from data labels).",
+    "No exact numbers for the team-size and hired-ratio charts (A-37a/b, A-38a/b, A-39a/b, A-40a/b): they have no data labels, so only the authors' text conclusions and rough visual readings are given.",
+    "No overall success comparison between Nepal and China/Tibet as host for all peaks. The only direct comparison is the Everest South vs North commercial routes (Table A-43, 1990-2024).",
+    "No oxygen-use success comparison before 1990, and none for non-8000m peaks. The oxygen chapter covers 8000ers only, 1990-2024, apart from the without-oxygen ascent percentages in Chart O-1a for 1950-1989.",
+    "Inconsistencies inside the book worth noting: the PDF p.69 text says 8000ers are 'above 56% by 2024', but Chart A-11 shows 52.2% for 2020-24; the text gives 0.2% for Manaslu deaths with oxygen in Chart O-3a, but the O-3a label is 0.4 (0.2 appears in O-3b); the Chart O-2a caption says 'above base camp' while the chart title and text say above high camp; Table A-8 prints a garbled '38.11' for Putha Hiunchuli's autumn count of members above BC."
+  ]
+}

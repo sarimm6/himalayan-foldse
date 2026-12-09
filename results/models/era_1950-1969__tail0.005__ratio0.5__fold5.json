@@ -1,0 +1,71 @@
+{
+  "algorithm": "foldse",
+  "asp": [
+    "success(X,'yes') :- peak_height_m(X,N1), N1=<5900.0.",
+    "success(X,'yes') :- not host(X,'India'), peak_height_m(X,N1), N1=<6799.0."
+  ],
+  "flat_rules": [
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "peak_height_m",
+          "=<",
+          5900.0
+        ]
+      ]
+    },
+    {
+      "ab_items": [],
+      "head": [
+        "success",
+        "==",
+        "yes"
+      ],
+      "main_items": [
+        [
+          "host",
+          "!=",
+          "India"
+        ],
+        [
+          "peak_height_m",
+          "=<",
+          6799.0
+        ]
+      ]
+    }
+  ],
+  "label": "success",
+  "num_attrs": [
+    "peak_height_m",
+    "year",
+    "team_size",
+    "hired_staff"
+  ],
+  "pos_val": "yes",
+  "str_attrs": [
+    "season",
+    "region",
+    "host",
+    "nationality",
+    "oxygen_used",
+    "no_hired_staff",
+    "commercial_route"
+  ],
+  "training_metrics": {
+    "feature_count": 11,
+    "predicate_count": 3,
+    "ratio": 0.5,
+    "request_seconds": 0.65,
+    "row_count": 239,
+    "rule_count": 2,
+    "tail": 0.005,
+    "training_seconds": 0.007784358225762844
+  }
+}
